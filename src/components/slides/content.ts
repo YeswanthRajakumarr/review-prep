@@ -12,7 +12,7 @@ export const SLIDE_CONTENT = {
       bullets: [
         "Live Charging status",
         "CX analytics",
-        "Outstanding Balance Automation",
+        "Outstanding Balance Blocker",
       ],
       id: "bp",
     },
@@ -143,11 +143,12 @@ export const SLIDE_CONTENT = {
       },
       {
         id: "ai",
-        label: "AI CORE",
+        label: "AI PROTOTYPES",
         icon: "cpu",
         skills: [
-          { id: "ai-1", label: "Spearheaded", desc: "Led the initial research and development of AI prototypes.", status: "unlocked" },
-          { id: "ai-2", label: "AI Twin", desc: "Built digital twin simulations for charging reliability.", status: "locked" },
+          { id: "ai-1", label: "Failed Session Analysis", desc: "Led the initial research and development of AI prototypes.", status: "unlocked" },
+          { id: "ai-2", label: "Iris.Chat", desc: "Built digital twin simulations for charging reliability.", status: "in-progress" },
+          { id: "ai-3", label: "Voice Agent", desc: "Building an AI-powered voice agent for EV charger interactions and support.", status: "in-progress" },
         ]
       },
       {
@@ -156,7 +157,7 @@ export const SLIDE_CONTENT = {
         icon: "smartphone",
         skills: [
           { id: "mobile-1", label: "Build Automation", desc: "Automated the build process for the giving iOS and Android builds for QA team", status: "unlocked" },
-          { id: "mobile-2", label: "Team Mentoring", desc: "Created personalized roadmaps for 5+ reportees.", status: "unlocked" },
+          { id: "mobile-2", label: "Performance Improvements", desc: "Created personalized roadmaps for 5+ reportees.", status: "in-progress" },
         ]
       }
     ]

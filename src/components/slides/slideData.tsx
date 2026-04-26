@@ -328,9 +328,9 @@ const ContributionTreeSlide = () => {
         if (index === 0) { r = 330; aOffsetDeg = 0; parentIndex = -1; }
         if (index === 1) { r = 460; aOffsetDeg = 0; parentIndex = 0; }
       } else if (len === 3) {
-        if (index === 0) { r = 320; aOffsetDeg = 0; parentIndex = -1; }
-        if (index === 1) { r = 450; aOffsetDeg = -20; parentIndex = 0; }
-        if (index === 2) { r = 450; aOffsetDeg = 20; parentIndex = 0; }
+        if (index === 0) { r = 300; aOffsetDeg = 0; parentIndex = -1; }
+        if (index === 1) { r = 390; aOffsetDeg = -22; parentIndex = 0; }
+        if (index === 2) { r = 390; aOffsetDeg = 22; parentIndex = 0; }
       } else {
         r = 350;
         aOffsetDeg = (index - (len - 1) / 2) * 20;
@@ -434,11 +434,11 @@ const ContributionTreeSlide = () => {
                   }}
                 >
                   <button
-                    onClick={() => {
+                    onMouseEnter={() => {
                       setActiveCategory(cat);
                       setSelectedSkill(cat.skills[0]);
                     }}
-                    className={`w-28 h-28 rounded-full flex items-center justify-center transition-all duration-300 relative group
+                    className={`w-28 h-28 rounded-full flex items-center justify-center transition-all duration-300 relative group cursor-pointer
                       ${isActive ? "bg-slide-cyan text-white shadow-[0_0_40px_rgba(0,169,181,0.8)] scale-110" : "bg-[#0b141a] text-slide-cyan/70 border-[4px] border-slide-cyan/30 hover:border-slide-cyan hover:text-slide-cyan"}
                     `}
                   >
@@ -470,8 +470,8 @@ const ContributionTreeSlide = () => {
                   }}
                 >
                   <button
-                    onClick={() => setSelectedSkill(skill)}
-                    className={`rounded-full transition-all duration-300 flex items-center justify-center relative active:animate-glitch-click
+                    onMouseEnter={() => setSelectedSkill(skill)}
+                    className={`rounded-full transition-all duration-300 flex items-center justify-center relative cursor-pointer
                       ${isSelected ? "w-14 h-14 bg-lime-400 border-[3px] border-white scale-125 glow-lime z-30" :
                         isUnlocked ? "w-12 h-12 bg-white border-[3px] border-lime-400 hover:scale-110" :
                           isInProgress ? "w-12 h-12 bg-[#0b141a] border-[3px] border-white animate-pulse" :
