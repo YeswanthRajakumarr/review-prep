@@ -1,6 +1,10 @@
-import { ReactNode } from "react";
+import { ReactNode, useState } from "react";
 import { SlideLayout } from "./SlideLayout";
 import { SLIDE_CONTENT } from "./content";
+import {
+  Zap, Shield, Cpu, TrendingUp, Lock, CheckCircle2, Circle,
+  ArrowRight, Terminal, Info, LayoutGrid, Target, Smartphone
+} from "lucide-react";
 import irisLogo from "@/assets/Iris-Logo.png";
 import roneLogo from "@/assets/rone.png";
 import bpLogo from "@/assets/bp-pulse-logo.png";
@@ -117,7 +121,7 @@ const RatingRow = ({
 
 // ───────────────── SLIDES ─────────────────
 
-const TOTAL_PAGES = 7;
+const TOTAL_PAGES = 8;
 
 const TitleSlide = () => {
   const { titleSlide } = SLIDE_CONTENT;
@@ -162,10 +166,10 @@ const BestDeliverablesSlide = () => (
           key={item.id}
           title={item.title}
           logo={
-            item.id === "bp" ? bpLogo : 
-            item.id === "rone" ? roneLogo : 
-            item.id === "ai" ? aiLogo : 
-            undefined
+            item.id === "bp" ? bpLogo :
+              item.id === "rone" ? roneLogo :
+                item.id === "ai" ? aiLogo :
+                  undefined
           }
           bullets={item.bullets}
           delay={idx + 1}
@@ -254,9 +258,9 @@ const ThankYouSlide = () => {
             {thankYouSlide.subheading}
           </p>
         </div>
-        
+
         <div className="mt-12 h-px bg-slide-line/30 w-[600px] animate-fade-up-delay-2" />
-        
+
         <div className="mt-12 flex flex-col gap-4 animate-fade-up-delay-3">
           <p className="font-mono-display text-[24px] text-slide-text">
             {thankYouSlide.email}
@@ -270,9 +274,249 @@ const ThankYouSlide = () => {
   );
 };
 
+const ContributionTreeSlide = () => {
+  const { contributionTree } = SLIDE_CONTENT;
+  const [selectedSkill, setSelectedSkill] = useState(contributionTree.categories[0].skills[0]);
+  const [activeCategory, setActiveCategory] = useState(contributionTree.categories[0]);
+
+  const icons: Record<string, any> = {
+    zap: Zap,
+    shield: Shield,
+    cpu: Cpu,
+    "trending-up": TrendingUp,
+    smartphone: Smartphone,
+  };
+
+  // Compute Layouts
+  const R_RING = 190;
+
+  const getCategoryLayout = () => {
+    return contributionTree.categories.map((cat, idx) => {
+      const angleDeg = (idx * 360) / contributionTree.categories.length - 90;
+      const angleRad = (angleDeg * Math.PI) / 180;
+      return {
+        ...cat,
+        angleRad,
+        x: R_RING * Math.cos(angleRad),
+        y: R_RING * Math.sin(angleRad)
+      };
+    });
+  };
+
+  const categories = getCategoryLayout();
+  const activeCatLayout = categories.find(c => c.id === activeCategory.id)!;
+
+  const getSkillLayout = (catLayout: any) => {
+    return catLayout.skills.map((skill: any, index: number) => {
+      let r, aOffsetDeg, parentIndex;
+      const len = catLayout.skills.length;
+
+      if (len === 1) {
+        if (index === 0) { r = 330; aOffsetDeg = 0; parentIndex = -1; }
+      } else if (len === 2) {
+        if (index === 0) { r = 330; aOffsetDeg = 0; parentIndex = -1; }
+        if (index === 1) { r = 460; aOffsetDeg = 0; parentIndex = 0; }
+      } else if (len === 3) {
+        if (index === 0) { r = 320; aOffsetDeg = 0; parentIndex = -1; }
+        if (index === 1) { r = 450; aOffsetDeg = -20; parentIndex = 0; }
+        if (index === 2) { r = 450; aOffsetDeg = 20; parentIndex = 0; }
+      } else {
+        r = 350;
+        aOffsetDeg = (index - (len - 1) / 2) * 20;
+        parentIndex = -1;
+      }
+
+      const angleRad = catLayout.angleRad + (aOffsetDeg * Math.PI / 180);
+      return {
+        ...skill,
+        x: r * Math.cos(angleRad),
+        y: r * Math.sin(angleRad),
+        parentIndex
+      };
+    });
+  };
+
+  const activeSkills = getSkillLayout(activeCatLayout);
+
+  return (
+    <SlideLayout pageNumber={3} totalPages={TOTAL_PAGES} theme="dark" variant="plain">
+          <div className="absolute inset-0 bg-[#060a0d] watch-dogs-grid pointer-events-none" />
+      <div className="absolute inset-0 scanline pointer-events-none" />
+
+      <div className="relative z-10 flex h-full p-8 gap-8 overflow-hidden">
+        {/* Left Side: Circular Skill Tree */}
+        <div className="flex-[1.8] relative flex items-center justify-start h-full ml-[-120px]">
+
+          <div className="relative w-[1000px] h-[1000px]">
+            {/* SVG Overlay for Lines and Ring */}
+            <svg key={activeCategory.id} className="absolute inset-0 w-full h-full pointer-events-none" viewBox="-500 -500 1000 1000">
+              {/* Central Ring Background */}
+              <circle cx="0" cy="0" r={R_RING} fill="none" stroke="#12222b" strokeWidth="12" />
+              <circle cx="0" cy="0" r={R_RING} fill="none" stroke="rgba(0,169,181,0.15)" strokeWidth="3" />
+
+              {/* Lines connecting skills */}
+              {activeSkills.map((skill: any) => {
+                const parent = skill.parentIndex === -1 ? activeCatLayout : activeSkills[skill.parentIndex];
+                const isUnlocked = skill.status === "unlocked";
+                const isSelected = selectedSkill.id === skill.id;
+
+                return (
+                  <line
+                    key={`line-${skill.id}`}
+                    x1={parent.x} y1={parent.y}
+                    x2={skill.x} y2={skill.y}
+                    stroke={isSelected || isUnlocked ? "rgba(163, 230, 53, 0.7)" : "rgba(0,169,181,0.4)"}
+                    strokeWidth={isSelected || isUnlocked ? "3" : "2"}
+                    strokeDasharray={skill.status === "in-progress" ? "5,5" : "none"}
+                    className="transition-all duration-500 animate-draw"
+                  />
+                );
+              })}
+            </svg>
+
+            {/* Central Text */}
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-center pointer-events-none">
+              <h2 className="font-mono-display text-[32px] text-slide-cyan tracking-[0.5em] uppercase flicker mb-4">Research</h2>
+              <div className="h-[3px] w-40 bg-slide-cyan/40 mx-auto" />
+            </div>
+
+            {/* Category HTML Nodes */}
+            {categories.map((cat) => {
+              const isActive = activeCategory.id === cat.id;
+              const CategoryIcon = icons[cat.icon] || Info;
+              return (
+                <div
+                  key={cat.id}
+                  className="absolute z-20 flex flex-col items-center justify-center transition-all duration-500"
+                  style={{
+                    left: `calc(50% + ${cat.x}px)`,
+                    top: `calc(50% + ${cat.y}px)`,
+                    transform: 'translate(-50%, -50%)'
+                  }}
+                >
+                  <button
+                    onClick={() => {
+                      setActiveCategory(cat);
+                      setSelectedSkill(cat.skills[0]);
+                    }}
+                    className={`w-28 h-28 rounded-full flex items-center justify-center transition-all duration-300 relative group
+                      ${isActive ? "bg-slide-cyan text-white shadow-[0_0_40px_rgba(0,169,181,0.8)] scale-110" : "bg-[#0b141a] text-slide-cyan/70 border-[4px] border-slide-cyan/30 hover:border-slide-cyan hover:text-slide-cyan"}
+                    `}
+                  >
+                    <CategoryIcon size={isActive ? 48 : 38} />
+                  </button>
+                  <span className={`absolute top-[calc(100%+20px)] left-1/2 -translate-x-1/2 font-mono-display text-[18px] whitespace-nowrap tracking-widest uppercase transition-colors
+                    ${isActive ? "text-slide-cyan font-bold" : "text-slide-cyan/50"}
+                  `}>
+                    {cat.label}
+                  </span>
+                </div>
+              );
+            })}
+
+            {/* Skill HTML Nodes */}
+            {activeSkills.map((skill: any) => {
+              const isSelected = selectedSkill.id === skill.id;
+              const isUnlocked = skill.status === "unlocked";
+              const isInProgress = skill.status === "in-progress";
+
+              return (
+                <div
+                  key={`${activeCategory.id}-${skill.id}`}
+                  className="absolute z-10 transition-all duration-500 animate-node-pop"
+                  style={{
+                    left: `calc(50% + ${skill.x}px)`,
+                    top: `calc(50% + ${skill.y}px)`,
+                    transform: 'translate(-50%, -50%)'
+                  }}
+                >
+                  <button
+                    onClick={() => setSelectedSkill(skill)}
+                    className={`rounded-full transition-all duration-300 flex items-center justify-center relative active:animate-glitch-click
+                      ${isSelected ? "w-14 h-14 bg-lime-400 border-[3px] border-white scale-125 glow-lime z-30" :
+                        isUnlocked ? "w-12 h-12 bg-white border-[3px] border-lime-400 hover:scale-110" :
+                          isInProgress ? "w-12 h-12 bg-[#0b141a] border-[3px] border-white animate-pulse" :
+                            "w-10 h-10 bg-black border-[2px] border-[#555]"}
+                    `}
+                  >
+                    {/* Inner icon/dot */}
+                    {isUnlocked && <CheckCircle2 size={isSelected ? 24 : 20} className={isSelected ? "text-black" : "text-lime-500"} />}
+                    {skill.status === "locked" && <Lock size={16} className="text-[#555]" />}
+                  </button>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Right Side: Skill Info Panel */}
+        <div key={selectedSkill.id} className="flex-1 flex flex-col justify-center animate-scan-in z-30">
+          <div className="bg-[#0b141a]/95 border-[2px] border-slide-cyan/20 p-10 rounded-lg shadow-[0_20px_50px_rgba(0,0,0,0.5)] backdrop-blur-xl relative overflow-hidden">
+            {/* Top scanning line effect inside panel */}
+            <div className="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-slide-cyan to-transparent opacity-80" />
+            <div className="absolute top-0 right-0 p-4">
+              <LayoutGrid size={24} className="text-slide-cyan/30" />
+            </div>
+
+            <div className="flex items-center gap-5 mb-8">
+              <div className="w-14 h-14 bg-slide-cyan flex items-center justify-center rounded-md shadow-[0_0_15px_rgba(0,169,181,0.5)]">
+                {selectedSkill.status === "unlocked" ? <CheckCircle2 className="text-white" size={32} /> : <Target className="text-white" size={32} />}
+              </div>
+              <div>
+                <span className="font-mono-display text-[14px] text-slide-cyan tracking-widest uppercase opacity-80 block mb-1">Contribution Detail</span>
+                <h3 className="font-mono-display text-[46px] text-white leading-none tracking-tight">{selectedSkill.label}</h3>
+              </div>
+            </div>
+
+            <div className="h-px w-full bg-gradient-to-r from-slide-cyan/40 to-transparent mb-8" />
+
+            <p className="font-sans-body text-[24px] text-slide-text/90 leading-relaxed mb-12 min-h-[120px]">
+              {selectedSkill.desc}
+            </p>
+
+            <div className="bg-black/40 p-6 rounded-lg border border-white/5">
+              <div className="flex justify-between items-end">
+                <div>
+                  <span className="font-mono-display text-[14px] text-slide-muted uppercase tracking-[0.2em] block mb-2">Development Status</span>
+                  <div className={`inline-flex px-4 py-1.5 rounded font-mono-display text-[16px] uppercase tracking-widest border
+                    ${selectedSkill.status === "unlocked" ? "bg-lime-400/10 text-lime-400 border-lime-400/40 shadow-[0_0_10px_rgba(163,230,53,0.2)]" :
+                      selectedSkill.status === "in-progress" ? "bg-yellow-400/10 text-yellow-400 border-yellow-400/40" :
+                        "bg-red-400/10 text-red-400 border-red-400/40"}
+                  `}>
+                    {selectedSkill.status === "unlocked" ? "Delivered" : 
+                     selectedSkill.status === "in-progress" ? "In-progress" : "Not Started"}
+                  </div>
+                </div>
+
+
+              </div>
+
+              {selectedSkill.status === "locked" && (
+                <div className="mt-4 pt-4 border-t border-white/10 flex items-center gap-2 text-red-400 font-mono-display text-[14px] uppercase tracking-wider">
+                  <Lock size={16} /> Blocked by prerequisites
+                </div>
+              )}
+            </div>
+          </div>
+
+          <div className="mt-8 flex items-center justify-between px-2">
+            <div className="flex items-center gap-6 text-slide-cyan/40">
+              <Terminal size={20} />
+              <div className="flex gap-1">
+                {[1, 2, 3, 4, 5, 6].map(i => <div key={i} className="w-2 h-1 bg-slide-cyan/30" />)}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </SlideLayout>
+  );
+};
+
 export const slides: { id: string; title: string; component: () => JSX.Element }[] = [
   { id: "title", title: "Year in Review", component: TitleSlide },
   { id: "best-deliverables", title: "Best Deliverables", component: BestDeliverablesSlide },
+  { id: "contribution-tree", title: "Contribution Tree", component: ContributionTreeSlide },
   { id: "business-outcomes", title: "Business Outcomes", component: BusinessOutcomesSlide },
   { id: "steam-a-qualities", title: "Steam-A Qualities", component: SteamAMappingSlide },
   { id: "learnings", title: "Key Learnings", component: LearningsSlide },

@@ -44,17 +44,60 @@
   }
 
   .theme-mint {
-    --slide-bg-start: 165 50% 96%;
-    --slide-bg-end: 165 40% 92%;
-    --slide-panel: 0 0% 100%;
-    --slide-mint: 165 80% 25%;
-    --slide-cyan: 190 80% 35%;
-    --slide-teal: 185 60% 40%;
-    --slide-line: 165 30% 80%;
-    --slide-text: 165 60% 10%;
-    --slide-muted: 165 20% 40%;
-    --slide-dim: 165 20% 50%;
-    --slide-footer: 165 30% 88%;
+    --slide-bg-start: 160 30% 12%;
+    --slide-bg-end: 165 40% 6%;
+    --slide-text: 160 40% 95%;
+    --slide-muted: 160 20% 70%;
+    --slide-cyan: 160 90% 60%;
+    --slide-mint: 160 85% 75%;
+    --slide-line: 160 40% 30%;
+    --slide-panel: 160 35% 18%;
+  }
+
+  /* Watch Dogs Aesthetic */
+  .watch-dogs-grid {
+    background-image: 
+      radial-gradient(circle at 2px 2px, rgba(255, 255, 255, 0.05) 1px, transparent 0);
+    background-size: 40px 40px;
+  }
+
+  .scanline {
+    width: 100%;
+    height: 100px;
+    z-index: 3;
+    background: linear-gradient(0deg, rgba(0, 0, 0, 0) 0%, rgba(255, 255, 255, 0.02) 50%, rgba(0, 0, 0, 0) 100%);
+    opacity: 0.1;
+    position: absolute;
+    bottom: 100%;
+    animation: scanline 8s linear infinite;
+  }
+
+  @keyframes scanline {
+    0% { bottom: 100%; }
+    100% { bottom: -100px; }
+  }
+
+  .flicker {
+    animation: flicker 0.15s infinite;
+  }
+
+  @keyframes flicker {
+    0% { opacity: 0.97; }
+    5% { opacity: 0.95; }
+    10% { opacity: 0.9; }
+    15% { opacity: 0.95; }
+    20% { opacity: 0.98; }
+    25% { opacity: 0.95; }
+    30% { opacity: 0.9; }
+    100% { opacity: 1; }
+  }
+
+  .glow-cyan {
+    box-shadow: 0 0 15px rgba(0, 169, 181, 0.4);
+  }
+
+  .glow-lime {
+    box-shadow: 0 0 15px rgba(163, 230, 53, 0.5);
   }
 
   :root {
@@ -204,3 +247,46 @@
 .animate-fade-up-delay-3 { animation: fadeUp 0.6s ease-out 0.3s both; }
 .animate-fade-up-delay-4 { animation: fadeUp 0.6s ease-out 0.4s both; }
 .animate-fade-up-delay-5 { animation: fadeUp 0.6s ease-out 0.5s both; }
+
+/* Hacker Transitions */
+@keyframes drawLine {
+  from { stroke-dashoffset: 1000; }
+  to { stroke-dashoffset: 0; }
+}
+
+.animate-draw {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: drawLine 1.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes glitchRipple {
+  0% { transform: translate(0); opacity: 1; filter: hue-rotate(0deg); }
+  25% { transform: translate(-2px, 2px); opacity: 0.8; filter: hue-rotate(90deg); }
+  50% { transform: translate(2px, -2px); opacity: 0.9; filter: hue-rotate(180deg); }
+  75% { transform: translate(-1px, -1px); opacity: 0.8; filter: hue-rotate(270deg); }
+  100% { transform: translate(0); opacity: 1; filter: hue-rotate(360deg); }
+}
+
+.animate-glitch-click {
+  animation: glitchRipple 0.3s ease-out;
+}
+
+@keyframes scanIn {
+  from { clip-path: inset(0 100% 0 0); opacity: 0; transform: translateX(20px); }
+  to { clip-path: inset(0 0 0 0); opacity: 1; transform: translateX(0); }
+}
+
+.animate-scan-in {
+  animation: scanIn 0.5s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+@keyframes nodePop {
+  0% { transform: scale(0) translate(-50%, -50%); opacity: 0; }
+  70% { transform: scale(1.2) translate(-41%, -41%); opacity: 1; }
+  100% { transform: scale(1) translate(-50%, -50%); opacity: 1; }
+}
+
+.animate-node-pop {
+  animation: nodePop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+}

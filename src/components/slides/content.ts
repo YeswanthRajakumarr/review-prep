@@ -119,6 +119,48 @@ export const SLIDE_CONTENT = {
       desc: "Did not deliver results under Startup Factory this year, choosing to prioritize critical core product stability and delivery.",
     },
   ],
+  contributionTree: {
+    categories: [
+      {
+        id: "bp",
+        label: "BP PULSE",
+        icon: "zap",
+        skills: [
+          { id: "bp-1", label: "Live Notifications", desc: "Implemented real-time charging status updates for millions of users.", status: "unlocked" },
+          { id: "bp-2", label: "CX & User Analytics", desc: "Integrated advanced analytics to track and improve user experience.", status: "unlocked" },
+          { id: "bp-3", label: "Outstanding Balance Blocker", desc: "Automated outstanding balance recovery system.", status: "unlocked" },
+        ]
+      },
+      {
+        id: "rone",
+        label: "R-ONE",
+        icon: "shield",
+        skills: [
+          { id: "rone-2", label: "Multi-Charger Projects", desc: "Engineered support for managing multiple chargers within a single project.", status: "unlocked" },
+          { id: "rone-1", label: "Resource:Action based RBAC", desc: "Developed a robust Role-Based Access Control system for the platform.", status: "unlocked" },
+  
+        ]
+      },
+      {
+        id: "ai",
+        label: "AI CORE",
+        icon: "cpu",
+        skills: [
+          { id: "ai-1", label: "Spearheaded", desc: "Led the initial research and development of AI prototypes.", status: "unlocked" },
+          { id: "ai-2", label: "AI Twin", desc: "Built digital twin simulations for charging reliability.", status: "locked" },
+        ]
+      },
+      {
+        id: "mobile",
+        label: "MOBILE TEAM",
+        icon: "smartphone",
+        skills: [
+          { id: "mobile-1", label: "Product Hunt", desc: "Developing 'PostureGuard' for a global community launch.", status: "in-progress" },
+          { id: "mobile-2", label: "Team Mentoring", desc: "Created personalized roadmaps for 5+ reportees.", status: "unlocked" },
+        ]
+      }
+    ]
+  },
   thankYouSlide: {
     heading: "Thank You",
     subheading: "Questions & Discussion",
