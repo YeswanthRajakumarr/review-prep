@@ -27,7 +27,37 @@
     --gradient-slide: linear-gradient(135deg, hsl(var(--slide-bg-start)) 0%, hsl(var(--slide-bg-end)) 100%);
     --gradient-mint: linear-gradient(135deg, hsl(var(--slide-mint)) 0%, hsl(var(--slide-cyan)) 100%);
     --shadow-glow: 0 0 60px hsl(var(--slide-cyan) / 0.15);
+  }
 
+  .theme-light {
+    --slide-bg-start: 0 0% 100%;
+    --slide-bg-end: 220 20% 97%;
+    --slide-panel: 0 0% 100%;
+    --slide-mint: 165 70% 35%;
+    --slide-cyan: 190 80% 40%;
+    --slide-teal: 185 60% 45%;
+    --slide-line: 220 20% 85%;
+    --slide-text: 220 40% 10%;
+    --slide-muted: 220 20% 40%;
+    --slide-dim: 220 20% 60%;
+    --slide-footer: 220 20% 95%;
+  }
+
+  .theme-mint {
+    --slide-bg-start: 165 50% 96%;
+    --slide-bg-end: 165 40% 92%;
+    --slide-panel: 0 0% 100%;
+    --slide-mint: 165 80% 25%;
+    --slide-cyan: 190 80% 35%;
+    --slide-teal: 185 60% 40%;
+    --slide-line: 165 30% 80%;
+    --slide-text: 165 60% 10%;
+    --slide-muted: 165 20% 40%;
+    --slide-dim: 165 20% 50%;
+    --slide-footer: 165 30% 88%;
+  }
+
+  :root {
     --card: 0 0% 100%;
     --card-foreground: 222.2 84% 4.9%;
 
