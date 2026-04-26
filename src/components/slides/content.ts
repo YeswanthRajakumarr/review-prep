@@ -129,6 +129,7 @@ export const SLIDE_CONTENT = {
           { id: "bp-1", label: "Live Notifications", desc: "Implemented real-time charging status updates for millions of users.", status: "unlocked" },
           { id: "bp-2", label: "CX & User Analytics", desc: "Integrated advanced analytics to track and improve user experience.", status: "unlocked" },
           { id: "bp-3", label: "Outstanding Balance Blocker", desc: "Automated outstanding balance recovery system.", status: "unlocked" },
+          { id: "bp-4", label: "CDR processing Improvements", desc: "Improved CDR processing to reduce manual intervention.", status: "unlocked" },
         ]
       },
       {

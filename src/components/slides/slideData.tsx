@@ -328,9 +328,9 @@ const ContributionTreeSlide = () => {
         if (index === 0) { r = 330; aOffsetDeg = 0; parentIndex = -1; }
         if (index === 1) { r = 460; aOffsetDeg = 0; parentIndex = 0; }
       } else if (len === 3) {
-        if (index === 0) { r = 300; aOffsetDeg = 0; parentIndex = -1; }
-        if (index === 1) { r = 390; aOffsetDeg = -22; parentIndex = 0; }
-        if (index === 2) { r = 390; aOffsetDeg = 22; parentIndex = 0; }
+        if (index === 0) { r = 370; aOffsetDeg = 0; parentIndex = -1; }
+        if (index === 1) { r = 450; aOffsetDeg = -18; parentIndex = 0; }
+        if (index === 2) { r = 450; aOffsetDeg = 18; parentIndex = 0; }
       } else {
         r = 350;
         aOffsetDeg = (index - (len - 1) / 2) * 20;
