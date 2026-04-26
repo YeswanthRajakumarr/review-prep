@@ -1,4 +1,7 @@
 import { ReactNode } from "react";
+import darkPoweredBy from "@/assets/powered-by-for-dark-theme.png";
+import lightPoweredBy from "@/assets/powered-by-for-light-theme.png";
+
 
 interface SlideLayoutProps {
   children: ReactNode;
@@ -22,13 +25,13 @@ const WaveLines = () => (
   </div>
 );
 
-const PoweredBy = () => (
-  <div className="absolute top-12 right-16 flex flex-col items-end gap-1 z-10">
-    <span className="font-sans-body text-[14px] text-slide-muted">Powered by</span>
-    <div className="flex items-baseline gap-1">
-      <span className="font-mono-display text-[28px] text-slide-muted/80 lowercase">steam</span>
-      <span className="font-mono-display text-[28px] text-slide-cyan lowercase italic">a</span>
-    </div>
+const PoweredBy = ({ theme, isPlain }: { theme: string; isPlain: boolean }) => (
+  <div className="absolute top-8 right-16 z-10">
+    <img 
+      src={(theme === 'light' || isPlain) ? lightPoweredBy : darkPoweredBy} 
+      alt="Powered by Steam-A" 
+      className="h-16 w-auto object-contain"
+    />
   </div>
 );
 
@@ -44,27 +47,23 @@ export const SlideLayout = ({ children, pageNumber, totalPages, variant = "defau
       )}
 
       {!isPlain && <WaveLines />}
-      <PoweredBy />
+      <PoweredBy theme={theme} isPlain={isPlain} />
 
       {/* Content area */}
       <div className="relative z-10 w-full h-full flex flex-col">
-        <div className={`flex-1 ${isFull ? "p-24" : isPlain ? "px-20 pt-28 pb-24" : "px-24 pt-40 pb-32"}`}>
+        <div className={`flex-1 ${isFull ? "pt-12 px-24 pb-24" : isPlain ? "px-20 pt-28 pb-24" : "px-24 pt-40 pb-32"}`}>
           {children}
         </div>
 
         {/* Footer bar */}
-        {!isPlain && (
-          <div className="absolute bottom-0 left-0 right-0 h-[60px] bg-slide-footer flex items-center justify-between px-12 font-mono-display text-[18px] text-slide-text/90 z-20">
-            <span>26-Apr-26</span>
-            <span className="tracking-wider">www.iris.steam-a.com</span>
-            <span>{pageNumber}</span>
-          </div>
-        )}
-        
-        {/* Plain slide bottom bar */}
-        {isPlain && (
-          <div className="absolute bottom-0 left-0 right-0 h-[12px] bg-slide-cyan z-20" />
-        )}
+        <div className={`absolute bottom-0 left-0 right-0 h-[60px] grid grid-cols-3 items-center px-12 font-mono-display text-[18px] z-20 ${
+          isPlain ? 'bg-black/5 text-black/60' : 'bg-slide-footer text-slide-text/90'
+        }`}>
+          <span className="text-left">26-Apr-26</span>
+          <span className="text-center tracking-wider text-[16px]">www.iris.steam-a.com</span>
+          <span className="text-right">{pageNumber}</span>
+        </div>
+
       </div>
     </div>
   );

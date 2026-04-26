@@ -118,7 +118,7 @@ const Index = () => {
           </div>
 
           {/* Nav pills */}
-          <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex items-center gap-2 bg-slide-footer/80 backdrop-blur-md border border-slide-line/30 rounded-full px-3 py-2 z-30">
+          <div className="absolute bottom-1 left-1/2 -translate-x-1/2 flex items-center gap-2 bg-slide-footer/80 backdrop-blur-md border border-slide-line/30 rounded-full px-3 py-2 z-30">
             <Button
               variant="ghost"
               size="icon"

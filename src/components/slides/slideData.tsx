@@ -130,7 +130,7 @@ const TitleSlide = () => {
       <div className="flex flex-col h-full">
         <div className="animate-fade-up">
           <div className="flex items-baseline gap-1">
-            <img src={irisLogo} alt="Iris Logo" className="h-[150px] object-contain" />
+            <img src={irisLogo} alt="Iris Logo" className="h-[120px] object-contain" />
           </div>
           <div className="mt-8 max-w-[700px]">
             <p className="font-sans-body text-[26px] text-slide-text/90">
@@ -339,13 +339,17 @@ const ContributionTreeSlide = () => {
   const activeSkills = getSkillLayout(activeCatLayout);
 
   return (
-    <SlideLayout pageNumber={3} totalPages={TOTAL_PAGES} theme="dark" variant="plain">
+    <SlideLayout pageNumber={3} totalPages={TOTAL_PAGES} theme="dark">
+      <div className="absolute top-8 left-12 z-20">
+        <img src={irisLogo} alt="Iris Logo" className="h-12 object-contain" />
+      </div>
+
           <div className="absolute inset-0 bg-[#060a0d] watch-dogs-grid pointer-events-none" />
       <div className="absolute inset-0 scanline pointer-events-none" />
 
-      <div className="relative z-10 flex h-full p-8 gap-8 overflow-hidden">
+      <div className="relative z-10 flex h-full p-8 gap-8 overflow-hidden pt-24">
         {/* Left Side: Circular Skill Tree */}
-        <div className="flex-[1.8] relative flex items-center justify-start h-full ml-[-120px]">
+        <div className="flex-[1.8] relative flex items-center justify-start h-full ml-[-120px] mt-12">
 
           <div className="relative w-[1000px] h-[1000px]">
             {/* SVG Overlay for Lines and Ring */}
@@ -376,7 +380,7 @@ const ContributionTreeSlide = () => {
 
             {/* Central Text */}
             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-center pointer-events-none">
-              <h2 className="font-mono-display text-[32px] text-slide-cyan tracking-[0.5em] uppercase flicker mb-4">Research</h2>
+              <h2 className="font-mono-display text-[26px] text-slide-cyan tracking-[0.5em] uppercase flicker mb-4">Contributions</h2>
               <div className="h-[3px] w-40 bg-slide-cyan/40 mx-auto" />
             </div>
 
