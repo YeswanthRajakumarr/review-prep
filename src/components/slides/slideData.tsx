@@ -1,5 +1,6 @@
 import { ReactNode } from "react";
 import { SlideLayout } from "./SlideLayout";
+import { SLIDE_CONTENT } from "./content";
 import irisLogo from "@/assets/Iris-Logo.png";
 import roneLogo from "@/assets/rone.png";
 import bpLogo from "@/assets/bp-pulse-logo.png";
@@ -118,68 +119,53 @@ const RatingRow = ({
 
 const TOTAL_PAGES = 6;
 
-const TitleSlide = () => (
-  <SlideLayout pageNumber={1} totalPages={TOTAL_PAGES} variant="title" theme="dark">
-    <div className="flex flex-col h-full">
-      {/* iris logo */}
-      <div className="animate-fade-up">
-        <div className="flex items-baseline gap-1">
-          <img src={irisLogo} alt="Iris Logo" className="h-[150px] object-contain" />
+const TitleSlide = () => {
+  const { titleSlide } = SLIDE_CONTENT;
+  return (
+    <SlideLayout pageNumber={1} totalPages={TOTAL_PAGES} variant="title" theme="dark">
+      <div className="flex flex-col h-full">
+        <div className="animate-fade-up">
+          <div className="flex items-baseline gap-1">
+            <img src={irisLogo} alt="Iris Logo" className="h-[150px] object-contain" />
+          </div>
+          <div className="mt-8 max-w-[700px]">
+            <p className="font-sans-body text-[26px] text-slide-text/90">
+              {titleSlide.tagline}
+            </p>
+            <p className="font-sans-body text-[26px] text-slide-cyan">{titleSlide.highlight}</p>
+          </div>
         </div>
-        <div className="mt-8 max-w-[700px]">
-          <p className="font-sans-body text-[26px] text-slide-text/90">
-            Making EV charging reliable with our AI enabled
-          </p>
-          <p className="font-sans-body text-[26px] text-slide-cyan">digital twin</p>
-        </div>
-      </div>
 
-      <div className="flex-1 flex flex-col justify-center mt-16 animate-fade-up-delay-2">
-        <h1 className="font-mono-display text-[68px] text-slide-mint leading-tight max-w-[1500px]">
-          Year in Review & Growth Journey
-        </h1>
-        <div className="mt-4 h-px bg-slide-line/50 max-w-[1500px]" />
-        <div className="mt-12 flex justify-end">
-          <div className="text-right">
-            <p className="font-mono-display text-[32px] text-slide-text">— Yeswanth Rajakumar</p>
-            <p className="font-mono-display text-[22px] text-slide-muted mt-2">Appraisal Review · 2025 – 2026</p>
+        <div className="flex-1 flex flex-col justify-center mt-16 animate-fade-up-delay-2">
+          <h1 className="font-mono-display text-[68px] text-slide-mint leading-tight max-w-[1500px]">
+            {titleSlide.heading}
+          </h1>
+          <div className="mt-4 h-px bg-slide-line/50 max-w-[1500px]" />
+          <div className="mt-12 flex justify-end">
+            <div className="text-right">
+              <p className="font-mono-display text-[32px] text-slide-text">— {titleSlide.name}</p>
+              <p className="font-mono-display text-[22px] text-slide-muted mt-2">{titleSlide.period}</p>
+            </div>
           </div>
         </div>
       </div>
-    </div>
-  </SlideLayout>
-);
+    </SlideLayout>
+  );
+};
 
 const BestDeliverablesSlide = () => (
   <SlideLayout pageNumber={2} totalPages={TOTAL_PAGES} theme="light" variant="plain">
     <PlainSectionTitle>Best Deliverables of the Year</PlainSectionTitle>
     <div className="grid grid-cols-3 gap-8 mt-12 mx-4">
-      <DeliverableCard
-        title="BP Delivery"
-        logo={bpLogo}
-        bullets={[
-          "Live Charging status",
-          "CX analytics",
-          "Outstanding Balance Automation"
-        ]}
-        delay={1}
-      />
-      <DeliverableCard
-        title="ROne Evolution"
-        logo={roneLogo}
-        bullets={[
-          "Delivered critical flows including RBAC",
-          "Projects with Multi-Chargers"
-        ]}
-        delay={2}
-      />
-      <DeliverableCard
-        title="AI Prototypes"
-        bullets={[
-          "Successfully spearheaded and delivered new AI initiatives"
-        ]}
-        delay={3}
-      />
+      {SLIDE_CONTENT.bestDeliverables.map((item, idx) => (
+        <DeliverableCard
+          key={item.id}
+          title={item.title}
+          logo={item.id === "bp" ? bpLogo : item.id === "rone" ? roneLogo : undefined}
+          bullets={item.bullets}
+          delay={idx + 1}
+        />
+      ))}
     </div>
   </SlideLayout>
 );
@@ -188,26 +174,14 @@ const BusinessOutcomesSlide = () => (
   <SlideLayout pageNumber={3} totalPages={TOTAL_PAGES} theme="mint">
     <SectionTitle>Meaningful Business Outcomes</SectionTitle>
     <div className="space-y-10 mt-12">
-      <Bullet
-        title="Unblocked BP Pulse Users & Revenue"
-        desc="Cleared the blocker for 647 German users to add cards, and successfully recovered their outstanding balance of 3k EUR (₹3,24,000)."
-        delay={1}
-      />
-      <Bullet
-        title="Powy ROne Delivery"
-        desc="Identified and cleared major blockers ensuring the successful delivery of Powy ROne."
-        delay={2}
-      />
-      <Bullet
-        title="Salesforce Integration"
-        desc="Successfully completed the Salesforce integration with the EMSP backend."
-        delay={3}
-      />
-      <Bullet
-        title="Personalized CX"
-        desc="Integrated Airship to deliver highly personalized coupons and content to users."
-        delay={4}
-      />
+      {SLIDE_CONTENT.businessOutcomes.map((item, idx) => (
+        <Bullet
+          key={idx}
+          title={item.title}
+          desc={item.desc}
+          delay={idx + 1}
+        />
+      ))}
     </div>
   </SlideLayout>
 );
@@ -216,42 +190,15 @@ const SteamAMappingSlide = () => (
   <SlideLayout pageNumber={4} totalPages={TOTAL_PAGES} theme="dark">
     <SectionTitle>Mapping to Steam-A Qualities</SectionTitle>
     <div className="grid grid-cols-2 gap-x-16 gap-y-12 mt-6">
-      <RatingRow 
-        label="Courage to make promises" 
-        rating="4.5" 
-        desc="Turned early challenges into a strong commitment. Progressively built clarity, identified stakeholders, and delivered critical flows."
-        delay={1} 
-      />
-      <RatingRow 
-        label="Commitment to deliver" 
-        rating="5" 
-        desc="Consistently delivered what was committed with style. Guided ROne to a full product, clearing blockers and shipping features like RBAC."
-        delay={2} 
-      />
-      <RatingRow 
-        label="Attention to detail" 
-        rating="4" 
-        desc="Prioritized clean architecture and scalability. Consistently caught edge cases early, which is crucial for the zero-failure payment team."
-        delay={3} 
-      />
-      <RatingRow 
-        label="Smart storytelling" 
-        rating="4.5" 
-        desc="Turned technical discussions into effective storytelling opportunities. Continuously improved communication skills to articulate ideas."
-        delay={4} 
-      />
-      <RatingRow 
-        label="Positive & vibrant attitude" 
-        rating="5" 
-        desc="Maintained high professionalism and focus despite cultural and organizational dynamics. Stayed resilient and constructive."
-        delay={5} 
-      />
-      <RatingRow 
-        label="Life outside of work" 
-        rating="4.5" 
-        desc="Maintained a healthy balance. Currently running daily and training for a 42km Marathon coming up this September."
-        delay={6} 
-      />
+      {SLIDE_CONTENT.steamAMapping.map((item, idx) => (
+        <RatingRow
+          key={idx}
+          label={item.label}
+          rating={item.rating}
+          desc={item.desc}
+          delay={idx + 1}
+        />
+      ))}
     </div>
   </SlideLayout>
 );
@@ -260,30 +207,14 @@ const LearningsSlide = () => (
   <SlideLayout pageNumber={5} totalPages={TOTAL_PAGES} theme="light" variant="plain">
     <PlainSectionTitle>Key Learnings & Growth</PlainSectionTitle>
     <div className="mt-12 ml-4">
-      <PlainBullet
-        title="Going Beyond the Expected"
-        bullets={[
-          "Learned to be flexible and step outside the strict boundaries of my role",
-          "Delivered value where it was needed most"
-        ]}
-        delay={1}
-      />
-      <PlainBullet
-        title="Cross-functional Adaptability"
-        bullets={[
-          "Navigated varying timezone challenges and cultural dynamics",
-          "Adapted communication style while maintaining professionalism"
-        ]}
-        delay={2}
-      />
-      <PlainBullet
-        title="Brand Building Opportunity"
-        bullets={[
-          "Recognized limited activity in communities (Steam-A Collective, Blogs, LinkedIn)",
-          "Identified this as a key area of growth going forward"
-        ]}
-        delay={3}
-      />
+      {SLIDE_CONTENT.keyLearnings.map((item, idx) => (
+        <PlainBullet
+          key={idx}
+          title={item.title}
+          bullets={item.bullets}
+          delay={idx + 1}
+        />
+      ))}
     </div>
   </SlideLayout>
 );
@@ -292,21 +223,14 @@ const GoalsAndTeamSlide = () => (
   <SlideLayout pageNumber={6} totalPages={TOTAL_PAGES} theme="mint">
     <SectionTitle>Goals & Nurturing the Team</SectionTitle>
     <div className="space-y-10 mt-12">
-      <Bullet
-        title="Promise Wall: Product Hunt Launch"
-        desc="Partially delivered. Developing an indie app to improve developer posture. Optimizing battery usage with a goal to publish on Product Hunt this year."
-        delay={1}
-      />
-      <Bullet
-        title="Nurturing Team Members"
-        desc="Created personalized roadmaps for my reportees (and others) detailing what to learn and how to incorporate it into their day-to-day work."
-        delay={2}
-      />
-      <Bullet
-        title="Startup Factory Focus"
-        desc="Did not deliver results under Startup Factory this year, choosing to prioritize critical core product stability and delivery."
-        delay={3}
-      />
+      {SLIDE_CONTENT.goalsAndTeam.map((item, idx) => (
+        <Bullet
+          key={idx}
+          title={item.title}
+          desc={item.desc}
+          delay={idx + 1}
+        />
+      ))}
     </div>
   </SlideLayout>
 );
