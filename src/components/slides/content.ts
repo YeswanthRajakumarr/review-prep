@@ -134,7 +134,7 @@ export const SLIDE_CONTENT = {
       {
         id: "rone",
         label: "R-ONE",
-        icon: "shield",
+        icon: "wrench",
         skills: [
           { id: "rone-2", label: "Multi-Charger Projects", desc: "Engineered support for managing multiple chargers within a single project.", status: "unlocked" },
           { id: "rone-1", label: "Resource:Action based RBAC", desc: "Developed a robust Role-Based Access Control system for the platform.", status: "unlocked" },
@@ -155,7 +155,7 @@ export const SLIDE_CONTENT = {
         label: "MOBILE TEAM",
         icon: "smartphone",
         skills: [
-          { id: "mobile-1", label: "Product Hunt", desc: "Developing 'PostureGuard' for a global community launch.", status: "in-progress" },
+          { id: "mobile-1", label: "Build Automation", desc: "Automated the build process for the giving iOS and Android builds for QA team", status: "unlocked" },
           { id: "mobile-2", label: "Team Mentoring", desc: "Created personalized roadmaps for 5+ reportees.", status: "unlocked" },
         ]
       }

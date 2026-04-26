@@ -2,10 +2,14 @@ import { ReactNode, useState } from "react";
 import { SlideLayout } from "./SlideLayout";
 import { SLIDE_CONTENT } from "./content";
 import {
-  Zap, Shield, Cpu, TrendingUp, Lock, CheckCircle2, Circle,
+  Zap, Wrench, Cpu, TrendingUp, Lock, CheckCircle2, Circle,
   ArrowRight, Terminal, Info, LayoutGrid, Target, Smartphone
 } from "lucide-react";
+
 import irisLogo from "@/assets/Iris-Logo.png";
+import imgLiveNotifications from "@/assets/contributions/live-notifications.png";
+import imgRoneRbac from "@/assets/contributions/rone-rbac.png";
+
 import roneLogo from "@/assets/rone.png";
 import bpLogo from "@/assets/bp-pulse-logo.png";
 import aiLogo from "@/assets/ai-iniatives.png";
@@ -274,18 +278,25 @@ const ThankYouSlide = () => {
   );
 };
 
+const SKILL_IMAGES: Record<string, string> = {
+  "bp-1": imgLiveNotifications,
+  "rone-1": imgRoneRbac,
+};
+
 const ContributionTreeSlide = () => {
   const { contributionTree } = SLIDE_CONTENT;
   const [selectedSkill, setSelectedSkill] = useState(contributionTree.categories[0].skills[0]);
   const [activeCategory, setActiveCategory] = useState(contributionTree.categories[0]);
+  const [previewImage, setPreviewImage] = useState<string | null>(null);
 
   const icons: Record<string, any> = {
     zap: Zap,
-    shield: Shield,
+    wrench: Wrench,
     cpu: Cpu,
     "trending-up": TrendingUp,
     smartphone: Smartphone,
   };
+
 
   // Compute Layouts
   const R_RING = 190;
@@ -340,6 +351,28 @@ const ContributionTreeSlide = () => {
 
   return (
     <SlideLayout pageNumber={3} totalPages={TOTAL_PAGES} theme="dark">
+      {/* Lightbox Preview */}
+      {previewImage && (
+        <div
+          className="absolute inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-sm"
+          onClick={() => setPreviewImage(null)}
+          style={{ animation: 'fadeUp 0.2s ease-out both' }}
+        >
+          <div className="relative max-w-[85%] max-h-[85%]" onClick={e => e.stopPropagation()}>
+            <button
+              onClick={() => setPreviewImage(null)}
+              className="absolute -top-4 -right-4 w-10 h-10 rounded-full bg-slide-cyan text-black font-bold text-lg z-10 flex items-center justify-center hover:bg-white transition-colors shadow-xl"
+            >✕</button>
+            <img
+              src={previewImage}
+              alt="Full preview"
+              className="max-w-full max-h-[80vh] object-contain rounded-lg shadow-[0_0_60px_rgba(0,169,181,0.3)] border border-slide-cyan/30"
+            />
+          </div>
+          <p className="absolute bottom-12 left-1/2 -translate-x-1/2 text-slide-muted font-mono-display text-[14px] tracking-widest uppercase">Click anywhere to close</p>
+        </div>
+      )}
+
       <div className="absolute top-8 left-12 z-20">
         <img src={irisLogo} alt="Iris Logo" className="h-12 object-contain" />
       </div>
@@ -476,9 +509,26 @@ const ContributionTreeSlide = () => {
 
             <div className="h-px w-full bg-gradient-to-r from-slide-cyan/40 to-transparent mb-8" />
 
-            <p className="font-sans-body text-[24px] text-slide-text/90 leading-relaxed mb-12 min-h-[120px]">
+            <p className="font-sans-body text-[24px] text-slide-text/90 leading-relaxed mb-6 min-h-[80px]">
               {selectedSkill.desc}
             </p>
+
+            {/* Contribution Screenshot */}
+            {SKILL_IMAGES[selectedSkill.id] && (
+              <div
+                className="mb-6 rounded-lg overflow-hidden border border-slide-cyan/20 shadow-[0_8px_24px_rgba(0,0,0,0.6)] bg-black/40 flex items-center justify-center p-2 cursor-zoom-in group relative"
+                onClick={() => setPreviewImage(SKILL_IMAGES[selectedSkill.id])}
+              >
+                <img
+                  src={SKILL_IMAGES[selectedSkill.id]}
+                  alt={selectedSkill.label}
+                  className="max-h-[200px] w-full object-contain group-hover:scale-[1.02] transition-transform duration-300"
+                />
+                <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/30 rounded-lg">
+                  <span className="font-mono-display text-white text-[14px] tracking-widest uppercase bg-slide-cyan/80 px-4 py-2 rounded-full">Click to expand</span>
+                </div>
+              </div>
+            )}
 
             <div className="bg-black/40 p-6 rounded-lg border border-white/5">
               <div className="flex justify-between items-end">
