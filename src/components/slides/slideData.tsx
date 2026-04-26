@@ -347,9 +347,11 @@ const ContributionTreeSlide = () => {
           <div className="absolute inset-0 bg-[#060a0d] watch-dogs-grid pointer-events-none" />
       <div className="absolute inset-0 scanline pointer-events-none" />
 
-      <div className="relative z-10 flex h-full p-8 gap-8 overflow-hidden pt-24">
+      <div className="absolute inset-0 z-10 flex pt-20 pb-16 px-8 gap-8 overflow-hidden">
+
         {/* Left Side: Circular Skill Tree */}
-        <div className="flex-[1.8] relative flex items-center justify-start h-full ml-[-120px] mt-12">
+        <div className="flex-[1.8] relative flex items-center justify-center h-full ml-[-80px] scale-90 origin-center">
+
 
           <div className="relative w-[1000px] h-[1000px]">
             {/* SVG Overlay for Lines and Ring */}
@@ -379,9 +381,9 @@ const ContributionTreeSlide = () => {
             </svg>
 
             {/* Central Text */}
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-center pointer-events-none">
-              <h2 className="font-mono-display text-[26px] text-slide-cyan tracking-[0.5em] uppercase flicker mb-4">Contributions</h2>
-              <div className="h-[3px] w-40 bg-slide-cyan/40 mx-auto" />
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-[60%] text-center pointer-events-none">
+              <h2 className="font-mono-display text-[26px] text-slide-cyan tracking-[0.5em] uppercase flicker mb-3">Contributions</h2>
+              <div className="h-[2px] w-32 bg-slide-cyan/40 mx-auto" />
             </div>
 
             {/* Category HTML Nodes */}
@@ -454,7 +456,7 @@ const ContributionTreeSlide = () => {
         </div>
 
         {/* Right Side: Skill Info Panel */}
-        <div key={selectedSkill.id} className="flex-1 flex flex-col justify-center animate-scan-in z-30">
+        <div key={selectedSkill.id} className="flex-1 flex flex-col justify-center pr-8 animate-scan-in z-30">
           <div className="bg-[#0b141a]/95 border-[2px] border-slide-cyan/20 p-10 rounded-lg shadow-[0_20px_50px_rgba(0,0,0,0.5)] backdrop-blur-xl relative overflow-hidden">
             {/* Top scanning line effect inside panel */}
             <div className="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-slide-cyan to-transparent opacity-80" />

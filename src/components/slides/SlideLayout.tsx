@@ -56,12 +56,16 @@ export const SlideLayout = ({ children, pageNumber, totalPages, variant = "defau
         </div>
 
         {/* Footer bar */}
-        <div className={`absolute bottom-0 left-0 right-0 h-[60px] grid grid-cols-3 items-center px-12 font-mono-display text-[18px] z-20 ${
+        <div className={`absolute bottom-0 left-0 right-0 h-[60px] flex items-center justify-between px-12 font-mono-display text-[18px] z-20 ${
           isPlain ? 'bg-black/5 text-black/60' : 'bg-slide-footer text-slide-text/90'
         }`}>
-          <span className="text-left">26-Apr-26</span>
-          <span className="text-center tracking-wider text-[16px]">www.iris.steam-a.com</span>
-          <span className="text-right">{pageNumber}</span>
+          <span className="w-1/3 text-left">26-Apr-26</span>
+          
+          <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+            <span className="tracking-wider text-[16px]">www.iris.steam-a.com</span>
+          </div>
+
+          <span className="w-1/3 text-right">{pageNumber}</span>
         </div>
 
       </div>
