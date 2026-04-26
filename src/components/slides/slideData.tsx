@@ -4,6 +4,7 @@ import { SLIDE_CONTENT } from "./content";
 import irisLogo from "@/assets/Iris-Logo.png";
 import roneLogo from "@/assets/rone.png";
 import bpLogo from "@/assets/bp-pulse-logo.png";
+import aiLogo from "@/assets/ai-iniatives.png";
 
 const SectionTitle = ({ children }: { children: ReactNode }) => (
   <h1 className="font-mono-display text-[64px] leading-tight text-slide-mint animate-fade-up mb-12">
@@ -68,12 +69,11 @@ const DeliverableCard = ({
 }: { title: string; bullets: string[]; logo?: string; delay?: number }) => (
   <div className={`border border-slide-line/10 bg-white rounded-3xl p-10 shadow-[0_8px_30px_rgb(0,0,0,0.06)] flex flex-col gap-6 animate-fade-up-delay-${Math.min(delay, 5)} h-full relative overflow-hidden`}>
     <div className="absolute top-0 left-0 w-full h-[6px] bg-gradient-mint" />
-    <div className="h-[120px] flex items-center mt-2">
-      {logo ? (
-        <img src={logo} alt={title} className="max-h-[100px] max-w-full object-contain rounded-xl shadow-sm border border-slide-line/5" />
-      ) : (
-        <h3 className="font-sans-body text-[42px] font-bold text-black leading-tight tracking-tight">{title}</h3>
+    <div className="h-[120px] flex items-center mt-2 gap-6">
+      {logo && (
+        <img src={logo} alt={title} className="max-h-[100px] w-auto object-contain rounded-xl shadow-sm border border-slide-line/5" />
       )}
+      <h3 className="font-sans-body text-[34px] font-bold text-black leading-tight tracking-tight">{title}</h3>
     </div>
     <div className="h-px w-full bg-slide-line/10" />
     <ul className="space-y-5 flex-1 mt-2">
@@ -117,7 +117,7 @@ const RatingRow = ({
 
 // ───────────────── SLIDES ─────────────────
 
-const TOTAL_PAGES = 6;
+const TOTAL_PAGES = 7;
 
 const TitleSlide = () => {
   const { titleSlide } = SLIDE_CONTENT;
@@ -161,7 +161,12 @@ const BestDeliverablesSlide = () => (
         <DeliverableCard
           key={item.id}
           title={item.title}
-          logo={item.id === "bp" ? bpLogo : item.id === "rone" ? roneLogo : undefined}
+          logo={
+            item.id === "bp" ? bpLogo : 
+            item.id === "rone" ? roneLogo : 
+            item.id === "ai" ? aiLogo : 
+            undefined
+          }
           bullets={item.bullets}
           delay={idx + 1}
         />
@@ -235,6 +240,36 @@ const GoalsAndTeamSlide = () => (
   </SlideLayout>
 );
 
+const ThankYouSlide = () => {
+  const { thankYouSlide } = SLIDE_CONTENT;
+  return (
+    <SlideLayout pageNumber={7} totalPages={TOTAL_PAGES} variant="title" theme="dark">
+      <div className="flex flex-col h-full items-center justify-center text-center">
+        <div className="animate-fade-up">
+          <img src={irisLogo} alt="Iris Logo" className="h-[120px] object-contain mb-8 mx-auto" />
+          <h1 className="font-mono-display text-[120px] text-slide-mint leading-none mb-6">
+            {thankYouSlide.heading}
+          </h1>
+          <p className="font-mono-display text-[32px] text-slide-cyan mb-12">
+            {thankYouSlide.subheading}
+          </p>
+        </div>
+        
+        <div className="mt-12 h-px bg-slide-line/30 w-[600px] animate-fade-up-delay-2" />
+        
+        <div className="mt-12 flex flex-col gap-4 animate-fade-up-delay-3">
+          <p className="font-mono-display text-[24px] text-slide-text">
+            {thankYouSlide.email}
+          </p>
+          <p className="font-mono-display text-[20px] text-slide-muted">
+            {thankYouSlide.website}
+          </p>
+        </div>
+      </div>
+    </SlideLayout>
+  );
+};
+
 export const slides: { id: string; title: string; component: () => JSX.Element }[] = [
   { id: "title", title: "Year in Review", component: TitleSlide },
   { id: "best-deliverables", title: "Best Deliverables", component: BestDeliverablesSlide },
@@ -242,4 +277,5 @@ export const slides: { id: string; title: string; component: () => JSX.Element }
   { id: "steam-a-qualities", title: "Steam-A Qualities", component: SteamAMappingSlide },
   { id: "learnings", title: "Key Learnings", component: LearningsSlide },
   { id: "goals-team", title: "Goals & Nurturing", component: GoalsAndTeamSlide },
+  { id: "thank-you", title: "Thank You", component: ThankYouSlide },
 ];

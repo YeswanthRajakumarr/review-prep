@@ -8,7 +8,7 @@ export const SLIDE_CONTENT = {
   },
   bestDeliverables: [
     {
-      title: "BP Delivery",
+      title: "BP Pulse Engagement",
       bullets: [
         "Live Charging status",
         "CX analytics",
@@ -17,7 +17,7 @@ export const SLIDE_CONTENT = {
       id: "bp",
     },
     {
-      title: "ROne Evolution",
+      title: "ROne Support",
       bullets: [
         "Delivered critical flows including RBAC",
         "Projects with Multi-Chargers",
@@ -25,7 +25,7 @@ export const SLIDE_CONTENT = {
       id: "rone",
     },
     {
-      title: "AI Prototypes",
+      title: "Data & AI Initiatives",
       bullets: [
         "Successfully spearheaded and delivered new AI initiatives",
       ],
@@ -53,7 +53,7 @@ export const SLIDE_CONTENT = {
   steamAMapping: [
     {
       label: "Courage to make promises",
-      rating: "4.5",
+      rating: "4",
       desc: "Turned early challenges into a strong commitment. Progressively built clarity, identified stakeholders, and delivered critical flows.",
     },
     {
@@ -78,7 +78,7 @@ export const SLIDE_CONTENT = {
     },
     {
       label: "Life outside of work",
-      rating: "4.5",
+      rating: "4.2",
       desc: "Maintained a healthy balance. Currently running daily and training for a 42km Marathon coming up this September.",
     },
   ],
@@ -119,4 +119,10 @@ export const SLIDE_CONTENT = {
       desc: "Did not deliver results under Startup Factory this year, choosing to prioritize critical core product stability and delivery.",
     },
   ],
+  thankYouSlide: {
+    heading: "Thank You",
+    subheading: "Questions & Discussion",
+    email: "yeswanth@steam-a.com",
+    website: "www.iris.steam-a.com",
+  },
 };
