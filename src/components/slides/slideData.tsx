@@ -5,7 +5,7 @@ import { SlideLayout } from "./SlideLayout";
 import { SLIDE_CONTENT } from "./content";
 import {
   Zap, Wrench, Cpu, TrendingUp, Lock, CheckCircle2, Circle,
-  ArrowRight, Terminal, Info, LayoutGrid, Target, Smartphone
+  ArrowRight, ArrowLeft, Terminal, Info, LayoutGrid, Target, Smartphone, Car
 } from "lucide-react";
 
 import irisLogo from "@/assets/Iris-Logo.png";
@@ -26,6 +26,11 @@ import flutterLogo from "@/assets/tools/flutter.png";
 import grafanaLogo from "@/assets/tools/grafana.png";
 import graphqlLogo from "@/assets/tools/graphQL.png";
 import langchainLogo from "@/assets/tools/langchain.png";
+
+import tJoe from "@/assets/testimonials/joe.png";
+import tMatthew from "@/assets/testimonials/mathhew.png";
+import tRetro from "@/assets/testimonials/retro.png";
+import tVibby from "@/assets/testimonials/vibby.png";
 
 const SectionTitle = ({ children }: { children: ReactNode }) => (
   <h1 className="font-mono-display text-[64px] leading-tight text-slide-mint animate-fade-up mb-12">
@@ -70,7 +75,7 @@ const PlainBullet = ({
   delay = 0,
 }: { title: string; bullets: string[]; delay?: number }) => (
   <div className={`animate-fade-up-delay-${Math.min(delay, 5)} mb-12`}>
-    <h3 className="font-sans-body text-[36px] font-bold text-black mb-4">{title}</h3>
+    <h3 className="font-mono-display text-[34px] font-bold text-black mb-4">{title}</h3>
     <ul className="space-y-2 ml-4">
       {bullets.map((b, i) => (
         <li key={i} className="font-sans-body text-[30px] text-black flex items-start gap-4">
@@ -408,7 +413,7 @@ const LearningsSlide = () => (
 
 const GoalsAndTeamSlide = () => (
   <SlideLayout pageNumber={6} totalPages={TOTAL_PAGES} theme="mint">
-    <SectionTitle>Goals & Nurturing the Team</SectionTitle>
+    <SectionTitle>Others</SectionTitle>
     <div className="space-y-10 mt-12">
       {SLIDE_CONTENT.goalsAndTeam.map((item, idx) => (
         <Bullet
@@ -493,6 +498,7 @@ const ContributionTreeSlide = () => {
     cpu: Cpu,
     "trending-up": TrendingUp,
     smartphone: Smartphone,
+    car: Car,
   };
 
 
@@ -672,15 +678,24 @@ const ContributionTreeSlide = () => {
                   <div
                     onMouseEnter={() => setSelectedSkill(skill)}
                     className={`rounded-full transition-all duration-300 flex items-center justify-center relative cursor-pointer
-                      ${isSelected ? "w-14 h-14 bg-lime-400 border-[3px] border-white scale-125 glow-lime z-30" :
-                        isUnlocked ? "w-12 h-12 bg-white border-[3px] border-lime-400 hover:scale-110" :
-                          isInProgress ? "w-12 h-12 bg-[#0b141a] border-[3px] border-white animate-pulse" :
-                            "w-10 h-10 bg-black border-[2px] border-[#555]"}
+                      ${isSelected 
+                        ? (isUnlocked 
+                            ? "w-14 h-14 bg-lime-400 border-[3px] border-white scale-125 glow-lime z-30" 
+                            : isInProgress 
+                              ? "w-14 h-14 bg-[#0b141a] border-[3px] border-yellow-400 scale-125 shadow-[0_0_20px_rgba(250,204,21,0.5)] z-30 animate-pulse"
+                              : "w-14 h-14 bg-black border-[3px] border-red-500 scale-125 shadow-[0_0_20px_rgba(239,68,68,0.5)] z-30")
+                        : (isUnlocked 
+                            ? "w-12 h-12 bg-white border-[3px] border-lime-400 hover:scale-110" 
+                            : isInProgress 
+                              ? "w-12 h-12 bg-[#0b141a] border-[3px] border-yellow-400/60 hover:border-yellow-400 hover:scale-110 transition-all" 
+                              : "w-10 h-10 bg-black border-[2px] border-[#555] hover:scale-110")
+                      }
                     `}
                   >
                     {/* Inner icon/dot */}
                     {isUnlocked && <CheckCircle2 size={isSelected ? 24 : 20} className={isSelected ? "text-black" : "text-lime-500"} />}
-                    {skill.status === "locked" && <Lock size={16} className="text-[#555]" />}
+                    {isInProgress && <Circle size={isSelected ? 16 : 10} fill="currentColor" className="text-yellow-400 animate-pulse" />}
+                    {skill.status === "locked" && <Lock size={16} className={isSelected ? "text-red-500" : "text-[#555]"} />}
                   </div>
                 </div>
               );
@@ -826,6 +841,72 @@ const KeyLearningsToolsSlide = () => (
   </SlideLayout>
 );
 
+const TestimonialsSlide = () => {
+  const images = [tJoe, tMatthew, tRetro, tVibby];
+  const [current, setCurrent] = useState(0);
+
+  const next = () => setCurrent((c) => (c + 1) % images.length);
+  const prev = () => setCurrent((c) => (c - 1 + images.length) % images.length);
+
+  return (
+    <SlideLayout pageNumber={8} totalPages={TOTAL_PAGES} theme="dark">
+      <SectionTitle>What Others Say</SectionTitle>
+      
+      <div className="flex-1 flex flex-col items-center justify-center -mt-8 relative animate-fade-up">
+        <div className="w-full max-w-[1200px] relative">
+          
+          {/* Main Image Container */}
+          <div className="absolute inset-0 bg-gradient-cyan rounded-2xl blur-xl opacity-10 transition duration-500" />
+          <div className="relative rounded-2xl overflow-hidden border border-slide-cyan/20 shadow-2xl bg-[#0b141a] h-[600px] flex items-center justify-center p-4">
+            {images.map((img, i) => (
+              <img 
+                key={i}
+                src={img} 
+                alt={`Testimonial ${i + 1}`} 
+                className={`absolute w-full h-full object-contain p-2 transition-all duration-700 ease-out ${
+                  i === current 
+                    ? "opacity-100 translate-x-0 scale-100" 
+                    : i < current 
+                      ? "opacity-0 -translate-x-12 scale-95 pointer-events-none" 
+                      : "opacity-0 translate-x-12 scale-95 pointer-events-none"
+                }`} 
+              />
+            ))}
+          </div>
+
+          {/* Navigation Arrows */}
+          <button 
+            onClick={prev}
+            className="absolute -left-20 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full border border-slide-cyan/30 flex items-center justify-center text-slide-cyan hover:bg-slide-cyan/10 hover:scale-110 transition-all"
+          >
+            <ArrowLeft size={24} />
+          </button>
+
+          <button 
+            onClick={next}
+            className="absolute -right-20 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full border border-slide-cyan/30 flex items-center justify-center text-slide-cyan hover:bg-slide-cyan/10 hover:scale-110 transition-all"
+          >
+            <ArrowRight size={24} />
+          </button>
+        </div>
+
+        {/* Indicators */}
+        <div className="mt-8 flex gap-3">
+          {images.map((_, i) => (
+            <button
+              key={i}
+              onClick={() => setCurrent(i)}
+              className={`h-2 rounded-full transition-all duration-500 ${
+                i === current ? "w-8 bg-slide-cyan" : "w-2 bg-slide-cyan/30 hover:bg-slide-cyan/50"
+              }`}
+            />
+          ))}
+        </div>
+      </div>
+    </SlideLayout>
+  );
+};
+
 export const slides: { id: string; title: string; component: () => JSX.Element }[] = [
   { id: "title", title: "Year in Review", component: TitleSlide },
   { id: "best-deliverables", title: "Best Deliverables", component: BestDeliverablesSlide },
@@ -835,5 +916,6 @@ export const slides: { id: string; title: string; component: () => JSX.Element }
   { id: "learnings", title: "Key Learnings", component: LearningsSlide },
   { id: "learnings-tools", title: "Tools & Tech", component: KeyLearningsToolsSlide },
   { id: "goals-team", title: "Goals & Nurturing", component: GoalsAndTeamSlide },
+  { id: "testimonials", title: "Testimonials", component: TestimonialsSlide },
   { id: "thank-you", title: "Thank You", component: ThankYouSlide },
 ];

@@ -11,13 +11,14 @@ export const SLIDE_CONTENT = {
       title: "BP Pulse Engagement",
       bullets: [
         "Live Charging status",
-        "CX analytics",
+        "React Native SDK upgrade & Android 16 compatibility",
         "Outstanding Balance Blocker",
+        "CDR Processing Improvements"
       ],
       id: "bp",
     },
     {
-      title: "ROne Support",
+      title: "R-One Support",
       bullets: [
         "Delivered critical flows including RBAC",
         "Projects with Multi-Chargers",
@@ -27,7 +28,7 @@ export const SLIDE_CONTENT = {
     {
       title: "Data & AI Initiatives",
       bullets: [
-        "Successfully spearheaded and delivered new AI initiatives",
+        "Successfully Kickstarted AI initiatives at Steam-A",
       ],
       id: "ai",
     },
@@ -35,7 +36,7 @@ export const SLIDE_CONTENT = {
   businessOutcomes: [
     {
       title: "Unblocked BP Pulse Users & Revenue",
-      desc: "Cleared the blocker for 647 German users to add cards, and successfully recovered their outstanding balance.",
+      desc: "Cleared the blocker for German users to add cards, and successfully recovered their outstanding balance.",
       stat: { value: 3000, prefix: "€ ~", unit: "", label: "Revenue Recovered" },
     },
     {
@@ -54,21 +55,21 @@ export const SLIDE_CONTENT = {
       stat: { value: 3, prefix: "", unit: " apps", label: "Future-proofed" },
     },
     {
-      title: "AI Initiatives",
-      desc: "Successfully spearheaded new AI initiatives, building intelligent automation to streamline operations and enhance user experience in Iris",
-      stat: { value: 3, prefix: "", unit: "prototypes", label: "Delivered" },
+      title: "Rapid Prototyping",
+      desc: "Kick started AI initiatives, and delivered prototypes for building system to enhance CPO and customers experiencein Iris",
+      stat: { value: 4, prefix: "", unit: "prototypes", label: "Delivered" },
     },
   ],
   steamAMapping: [
     {
       label: "Courage to make promises",
-      rating: "4",
+      rating: "4.5",
       desc: "Turned early challenges into a strong commitment. Progressively built clarity, identified stakeholders, and delivered critical flows.",
     },
     {
       label: "Commitment to deliver",
       rating: "5",
-      desc: "Consistently delivered what was committed with style. Guided ROne to a full product, clearing blockers and shipping features like RBAC.",
+      desc: "Consistently delivered what was committed with style. Guided R-One to a full product, clearing blockers and shipping features like RBAC.",
     },
     {
       label: "Attention to detail",
@@ -109,19 +110,33 @@ export const SLIDE_CONTENT = {
     {
       title: "Brand Building Opportunity",
       bullets: [
-        "Recognized limited activity in communities (Steam-A Collective, Blogs, LinkedIn)",
-        "Identified this as a key area of growth going forward",
+        "Showcasing our brand and quality in both Bp Pulse <> Infosys",
+      ],
+    },
+    {
+      title: "Trusting the process",
+      bullets: [
+        "Learned to be patient and trust the process",
+        "It's okay to not have all the answers",
       ],
     },
   ],
   goalsAndTeam: [
     {
-      title: "Promise Wall: Product Hunt Launch by 2027",
+      title: "Promise Wall: Product Hunt Launch by 2028",
       desc: "On track. Developing an indie app to improve developer posture. Currently workign on optimising battery usage to make it more efficient with a goal to publish on Product Hunt this year.",
     },
     {
       title: "Nurturing Team Members",
       desc: "Created personalized roadmaps for my reportees (and others) detailing what to learn and how to incorporate it into their day-to-day work.",
+    },
+    {
+      title: "Spot Award",
+      desc: "Received Spot Award for my contributions & showing presence in Airship Team",
+    },
+    {
+      title: "ISO recertification",
+      desc: "Played an instrumental role in the successful ISO recertification of the Steam-A behalf of AI iniatives",
     },
   ],
   contributionTree: {
@@ -167,9 +182,21 @@ export const SLIDE_CONTENT = {
           { id: "mobile-2", label: "Mobile Team Internal Goals", desc: "Monorepo setup for Network, Git secrets setup", status: "unlocked" },
           { id: "mobile-3", label: "New Client Onboarding", desc: "Script for onboarding new clients with new Falvors", status: "unlocked" },
         ]
+      },
+      {
+        id: "fleet",
+        label: "FLEET",
+        icon: "car",
+        skills: [
+          { id: "fleet-1", label: "Iris.Fleet", desc: "Delivered V0 of Iris.Fleet which opened up a new market for us in fleet business starting with Jio-BP", status: "in-progress" }
+        ]
       }
     ]
   },
+  testimonials: [
+    { text: "Pending testimonial content...", author: "Name", role: "Role" },
+    { text: "Pending testimonial content...", author: "Name", role: "Role" }
+  ],
   thankYouSlide: {
     heading: "Thank You",
     subheading: "Questions & Discussion",
