@@ -36,7 +36,7 @@ export const SLIDE_CONTENT = {
   businessOutcomes: [
     {
       title: "Unblocked BP Pulse Users & Revenue",
-      desc: "Cleared the blocker for German users to add cards, and successfully recovered their outstanding balance.",
+      desc: "Cleared the blocker for German users to add cards, and successfully recovered outstanding balances.",
       stat: { value: 3000, prefix: "€ ~", unit: "", label: "Revenue Recovered" },
     },
     {
@@ -51,12 +51,12 @@ export const SLIDE_CONTENT = {
     },
     {
       title: "Android 16 & RN Version Upgrade",
-      desc: "Cleared the Android 16 compatibility blocker by upgrading the React Native version, ensuring BP Pulse remain store-compliant.",
+      desc: "Cleared the Android 16 compatibility blocker by upgrading the React Native version, ensuring BP Pulse remains store-compliant.",
       stat: { value: 3, prefix: "", unit: " apps", label: "Future-proofed" },
     },
     {
       title: "Rapid Prototyping",
-      desc: "Kick started AI initiatives, and delivered prototypes for building system to enhance CPO and customers experiencein Iris",
+      desc: "Kickstarted AI initiatives and delivered prototypes for systems that enhance CPO and customer experience in Iris.",
       stat: { value: 4, prefix: "", unit: "prototypes", label: "Delivered" },
     },
   ],
@@ -64,32 +64,32 @@ export const SLIDE_CONTENT = {
     {
       label: "Courage to make promises",
       rating: "4.5",
-      desc: "Turned early challenges into a strong commitment. Progressively built clarity, identified stakeholders, and delivered critical flows.",
+      desc: "Navigated early project ambiguity to build clarity, align stakeholders, and deliver critical flows.",
     },
     {
       label: "Commitment to deliver",
       rating: "5",
-      desc: "Consistently delivered what was committed with style. Guided R-One to a full product, clearing blockers and shipping features like RBAC.",
+      desc: "Consistently delivered what was committed with style. Guided R-One to a full product release, clearing blockers and shipping core features like RBAC.",
     },
     {
       label: "Attention to detail",
       rating: "4",
-      desc: "Prioritized clean architecture and scalability. Consistently caught edge cases early, which is crucial for the zero-failure payment team.",
+      desc: "Prioritized clean architecture and scalability. Consistently caught edge cases early, which is crucial for a zero-failure payment environment.",
     },
     {
       label: "Smart storytelling",
       rating: "4.5",
-      desc: "Turned technical discussions into effective storytelling opportunities. Continuously improved communication skills to articulate ideas.",
+      desc: "Turned technical discussions into effective storytelling opportunities. Focused on improving how I articulate complex technical ideas to different stakeholders.",
     },
     {
       label: "Positive & vibrant attitude",
       rating: "5",
-      desc: "Maintained high professionalism and focus despite cultural and organizational dynamics. Stayed resilient and constructive.",
+      desc: "Maintained high professionalism and focus despite cultural and organizational dynamics. Kept a positive, constructive mindset.",
     },
     {
       label: "Life outside of work",
       rating: "4.2",
-      desc: "Maintained a healthy balance. Currently running daily and training for a 42km Marathon coming up this September.",
+      desc: "Maintained a healthy balance. Running daily and training for a 42km marathon this September.",
     },
   ],
   keyLearnings: [
@@ -110,7 +110,7 @@ export const SLIDE_CONTENT = {
     {
       title: "Brand Building Opportunity",
       bullets: [
-        "Showcasing our brand and quality in both Bp Pulse <> Infosys",
+        "Showcasing our brand and quality to both BP Pulse and Infosys",
       ],
     },
     {
@@ -124,19 +124,19 @@ export const SLIDE_CONTENT = {
   goalsAndTeam: [
     {
       title: "Promise Wall: Product Hunt Launch by 2028",
-      desc: "On track. Developing an indie app to improve developer posture. Currently workign on optimising battery usage to make it more efficient with a goal to publish on Product Hunt this year.",
+      desc: "On track. Developing an indie app to improve developer posture. Currently working on optimizing battery usage, aiming to publish on Product Hunt this year.",
     },
     {
       title: "Nurturing Team Members",
-      desc: "Created personalized roadmaps for my reportees (and others) detailing what to learn and how to incorporate it into their day-to-day work.",
+      desc: "Created personalized roadmaps for my team members, detailing what to learn and how to incorporate it into their day-to-day work.",
     },
     {
       title: "Spot Award",
-      desc: "Received Spot Award for my contributions & showing presence in Airship Team",
+      desc: "Received a Spot Award for my contributions and proactive presence within the Airship team.",
     },
     {
       title: "ISO recertification",
-      desc: "Played an instrumental role in the successful ISO recertification of the Steam-A behalf of AI iniatives",
+      desc: "Played an instrumental role in the successful ISO recertification of Steam-A on behalf of the AI initiatives.",
     },
   ],
   contributionTree: {
@@ -148,7 +148,7 @@ export const SLIDE_CONTENT = {
         skills: [
           { id: "bp-2", label: "CX & User Analytics", desc: "Integrated advanced analytics to track and improve user experience.", status: "unlocked" },
           { id: "bp-1", label: "Live Notifications", desc: "Implemented real-time charging status updates for millions of users.", status: "unlocked" },
-          { id: "bp-3", label: "Android 16 & RN Upgrade", desc: "Enabled Android 16 compatibility by upgrading RN version", status: "unlocked" },
+          { id: "bp-3", label: "Android 16 & RN Upgrade", desc: "Enabled Android 16 compatibility by upgrading the React Native version.", status: "unlocked" },
           { id: "bp-4", label: "Outstanding Balance Blocker", desc: "Automated outstanding balance recovery system.", status: "unlocked" },
           { id: "bp-5", label: "CDR processing Improvements", desc: "Improved CDR processing to reduce manual intervention.", status: "unlocked" },
         ]
@@ -178,9 +178,9 @@ export const SLIDE_CONTENT = {
         label: "MOBILE TEAM",
         icon: "smartphone",
         skills: [
-          { id: "mobile-1", label: "Build Automation", desc: "Automated the build process for the giving iOS and Android builds for QA team", status: "unlocked" },
-          { id: "mobile-2", label: "Mobile Team Internal Goals", desc: "Monorepo setup for Network, Git secrets setup", status: "unlocked" },
-          { id: "mobile-3", label: "New Client Onboarding", desc: "Script for onboarding new clients with new Falvors", status: "unlocked" },
+          { id: "mobile-1", label: "Build Automation", desc: "Automated the build process for delivering iOS and Android builds to the QA team.", status: "unlocked" },
+          { id: "mobile-2", label: "Mobile Team Internal Goals", desc: "Monorepo setup for the Network layer and Git secrets.", status: "unlocked" },
+          { id: "mobile-3", label: "New Client Onboarding", desc: "Scripted the onboarding process for new clients with custom app flavors.", status: "unlocked" },
         ]
       },
       {
@@ -188,16 +188,16 @@ export const SLIDE_CONTENT = {
         label: "FLEET",
         icon: "car",
         skills: [
-          { id: "fleet-1", label: "Iris.Fleet", desc: "Delivered V0 of Iris.Fleet which opened up a new market for us in fleet business starting with Jio-BP", status: "in-progress" }
+          { id: "fleet-1", label: "Iris.Fleet", desc: "Delivered V0 of Iris.Fleet, opening up a new market in the fleet business starting with Jio-BP.", status: "in-progress" }
         ]
       }
     ]
   },
   whatsNext: [
-    { title: "More Domain <> Less Tech", desc: "Focus on understanding the problem space more, think from customer perspective, own up a product e2e probably Fleet" },
-    { title: "Mobile App Improvement", desc: "Improving app performance, reliability and user experience" },
-    { title: "AI ready Engineers", desc: "Trainign team members with Gen AI concepts" },
-    { title: "Agentic Iris", desc: "Building agentic capabilities into Iris to handle more complex user queries and actions autonomously" },
+    { title: "More Domain <> Less Tech", desc: "Focus deeply on understanding the problem space and customer perspective, with the goal of owning a product end-to-end (likely Fleet)." },
+    { title: "Mobile App Improvement", desc: "Improving app performance, reliability, and overall user experience." },
+    { title: "AI-Ready Engineers", desc: "Training team members on Gen AI concepts and tools." },
+    { title: "Agentic Iris", desc: "Building agentic capabilities into Iris to handle more complex user queries and actions autonomously." },
   ],
   testimonials: [
     { text: "Pending testimonial content...", author: "Name", role: "Role" },
