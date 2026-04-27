@@ -199,6 +199,16 @@ export const SLIDE_CONTENT = {
     { title: "AI-Ready Engineers", desc: "Training team members on Gen AI concepts and tools." },
     { title: "Agentic Iris", desc: "Building agentic capabilities into Iris to handle more complex user queries and actions autonomously." },
   ],
+  radarStats: [
+    { subject: "EQ & Empathy", A: 90, fullMark: 100 },
+    { subject: "Vision", A: 88, fullMark: 100 },
+    { subject: "Credibility", A: 95, fullMark: 100 },
+    { subject: "Positivity", A: 94, fullMark: 100 },
+    { subject: "Solution Maker", A: 98, fullMark: 100 },
+    { subject: "Debonaire", A: 75, fullMark: 100 },
+    { subject: "Fearless", A: 85, fullMark: 100 },
+    { subject: "Resilient", A: 90, fullMark: 100 },
+  ],
   testimonials: [
     { text: "Pending testimonial content...", author: "Name", role: "Role" },
     { text: "Pending testimonial content...", author: "Name", role: "Role" }

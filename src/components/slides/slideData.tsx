@@ -1,5 +1,6 @@
 import { ReactNode, useState, useEffect } from "react";
 import confetti from "canvas-confetti";
+import { Radar, RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, ResponsiveContainer, Tooltip } from "recharts";
 
 import { SlideLayout } from "./SlideLayout";
 import { SLIDE_CONTENT } from "./content";
@@ -186,7 +187,7 @@ const FlipCard = ({
 
 // ───────────────── SLIDES ─────────────────
 
-const TOTAL_PAGES = 10;
+const TOTAL_PAGES = 11;
 
 const TitleSlide = () => {
   const { titleSlide } = SLIDE_CONTENT;
@@ -372,7 +373,7 @@ const SteamAMappingSlide = () => {
         <div className="mb-8 animate-fade-up">
           <div className="flex items-center gap-6 mb-2">
             <div className="w-[6px] h-[52px] bg-gradient-to-b from-slide-cyan to-slide-mint rounded-full" />
-            <h1 className="font-mono-display text-[56px] text-slide-mint leading-tight">Mapping to Steam-A Qualities</h1>
+            <h1 className="font-mono-display text-[56px] text-slide-mint leading-tight">Steam-A Qualities</h1>
           </div>
           <p className="font-mono-display text-[18px] text-slide-muted tracking-widest uppercase ml-10">Hover to animate · Click to reveal detail</p>
         </div>
@@ -906,8 +907,76 @@ const TestimonialsSlide = () => {
     </SlideLayout>
   );
 };
+
+const renderCustomAxisTick = ({ payload, x, y, textAnchor, stroke, radius }: any) => {
+  const data = SLIDE_CONTENT.radarStats.find(item => item.subject === payload.value);
+  return (
+    <g className="recharts-layer recharts-polar-angle-axis-tick">
+      <text radius={radius} stroke={stroke} x={x} y={y} className="recharts-text recharts-polar-angle-axis-tick-value" textAnchor={textAnchor} fill="#e2e8f0">
+        <tspan x={x} dy="0em" fontSize="16" fontFamily="sans-serif" fontWeight="600">{payload.value}</tspan>
+        {data && (
+          <tspan x={x} dy="1.2em" fontSize="16" fill="#00f0ff" fontWeight="bold">{data.A}</tspan>
+        )}
+      </text>
+    </g>
+  );
+};
+
+const RadarChartSlide = () => (
+  <SlideLayout pageNumber={9} totalPages={TOTAL_PAGES} theme="dark">
+    <SectionTitle>Leadership Attributes</SectionTitle>
+    <div className="flex-1 flex items-center justify-center -mt-12 w-full h-full animate-fade-up">
+      <div className="w-full max-w-[1000px] h-[700px] relative flex items-center justify-center bg-slide-panel/40 border border-slide-line/10 rounded-3xl p-8 shadow-2xl backdrop-blur-sm">
+        <ResponsiveContainer width="100%" height="100%">
+          <RadarChart cx="50%" cy="50%" outerRadius="80%" data={SLIDE_CONTENT.radarStats}>
+            <defs>
+              <linearGradient id="colorA" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="5%" stopColor="#00A9B5" stopOpacity={0.8}/>
+                <stop offset="95%" stopColor="#00A9B5" stopOpacity={0.1}/>
+              </linearGradient>
+            </defs>
+            <PolarGrid stroke="#00A9B5" strokeOpacity={0.3} gridType="polygon" />
+            <PolarAngleAxis 
+              dataKey="subject" 
+              tick={renderCustomAxisTick}
+            />
+            <PolarRadiusAxis angle={30} domain={[0, 100]} tick={false} axisLine={false} />
+            
+            <Tooltip 
+              cursor={false} 
+              contentStyle={{ backgroundColor: 'rgba(11, 20, 26, 0.9)', borderColor: '#00A9B5', borderRadius: '12px', color: '#fff', padding: '12px 16px', boxShadow: '0 10px 25px -5px rgba(0,0,0,0.5)' }} 
+              itemStyle={{ color: '#00f0ff', fontWeight: 'bold' }} 
+            />
+
+            {/* Background reference representing 100% */}
+            <Radar
+              name="Max Reference"
+              dataKey="fullMark"
+              stroke="#ffffff"
+              strokeOpacity={0.1}
+              strokeWidth={1}
+              fill="transparent"
+            />
+            
+            {/* Actual Data */}
+            <Radar
+              name="Score"
+              dataKey="A"
+              stroke="#00f0ff"
+              strokeWidth={3}
+              fill="url(#colorA)"
+              dot={{ r: 5, fill: '#000', stroke: '#00f0ff', strokeWidth: 3 }}
+              activeDot={{ r: 8, fill: '#fff', stroke: '#00f0ff', strokeWidth: 2 }}
+            />
+          </RadarChart>
+        </ResponsiveContainer>
+      </div>
+    </div>
+  </SlideLayout>
+);
+
 const WhatsNextSlide = () => (
-  <SlideLayout pageNumber={9} totalPages={TOTAL_PAGES} theme="mint">
+  <SlideLayout pageNumber={10} totalPages={TOTAL_PAGES} theme="mint">
     <SectionTitle>What's Next</SectionTitle>
     <div className="space-y-10 mt-12">
       {SLIDE_CONTENT.whatsNext.map((item, idx) => (
@@ -927,11 +996,12 @@ export const slides: { id: string; title: string; component: () => JSX.Element }
   { id: "best-deliverables", title: "Best Deliverables", component: BestDeliverablesSlide },
   { id: "contribution-tree", title: "Contribution Tree", component: ContributionTreeSlide },
   { id: "business-outcomes", title: "Business Outcomes", component: BusinessOutcomesSlide },
-  { id: "steam-a-qualities", title: "Steam-A Qualities", component: SteamAMappingSlide },
   { id: "learnings", title: "Key Learnings", component: LearningsSlide },
   { id: "learnings-tools", title: "Tools & Tech", component: KeyLearningsToolsSlide },
   { id: "goals-team", title: "Goals & Nurturing", component: GoalsAndTeamSlide },
   { id: "testimonials", title: "Testimonials", component: TestimonialsSlide },
+   { id: "steam-a-qualities", title: "Steam-A Qualities", component: SteamAMappingSlide },
+   { id: "attributes", title: "Core Attributes", component: RadarChartSlide },
   { id: "whats-next", title: "What's Next", component: WhatsNextSlide },
   { id: "thank-you", title: "Thank You", component: ThankYouSlide },
 ];
