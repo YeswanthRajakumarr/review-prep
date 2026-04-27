@@ -193,6 +193,12 @@ export const SLIDE_CONTENT = {
       }
     ]
   },
+  whatsNext: [
+    { title: "More Domain <> Less Tech", desc: "Focus on understanding the problem space more, think from customer perspective, own up a product e2e probably Fleet" },
+    { title: "Mobile App Improvement", desc: "Improving app performance, reliability and user experience" },
+    { title: "AI ready Engineers", desc: "Trainign team members with Gen AI concepts" },
+    { title: "Agentic Iris", desc: "Building agentic capabilities into Iris to handle more complex user queries and actions autonomously" },
+  ],
   testimonials: [
     { text: "Pending testimonial content...", author: "Name", role: "Role" },
     { text: "Pending testimonial content...", author: "Name", role: "Role" }

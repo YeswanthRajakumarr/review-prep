@@ -186,7 +186,7 @@ const FlipCard = ({
 
 // ───────────────── SLIDES ─────────────────
 
-const TOTAL_PAGES = 8;
+const TOTAL_PAGES = 10;
 
 const TitleSlide = () => {
   const { titleSlide } = SLIDE_CONTENT;
@@ -906,6 +906,21 @@ const TestimonialsSlide = () => {
     </SlideLayout>
   );
 };
+const WhatsNextSlide = () => (
+  <SlideLayout pageNumber={9} totalPages={TOTAL_PAGES} theme="mint">
+    <SectionTitle>What's Next</SectionTitle>
+    <div className="space-y-10 mt-12">
+      {SLIDE_CONTENT.whatsNext.map((item, idx) => (
+        <Bullet
+          key={idx}
+          title={item.title}
+          desc={item.desc}
+          delay={idx + 1}
+        />
+      ))}
+    </div>
+  </SlideLayout>
+);
 
 export const slides: { id: string; title: string; component: () => JSX.Element }[] = [
   { id: "title", title: "Year in Review", component: TitleSlide },
@@ -917,5 +932,6 @@ export const slides: { id: string; title: string; component: () => JSX.Element }
   { id: "learnings-tools", title: "Tools & Tech", component: KeyLearningsToolsSlide },
   { id: "goals-team", title: "Goals & Nurturing", component: GoalsAndTeamSlide },
   { id: "testimonials", title: "Testimonials", component: TestimonialsSlide },
+  { id: "whats-next", title: "What's Next", component: WhatsNextSlide },
   { id: "thank-you", title: "Thank You", component: ThankYouSlide },
 ];
