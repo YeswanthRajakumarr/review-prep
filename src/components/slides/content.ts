@@ -59,6 +59,11 @@ export const SLIDE_CONTENT = {
       desc: "Kickstarted AI initiatives and delivered prototypes for systems that enhance CPO and customer experience in Iris.",
       stat: { value: 4, prefix: "", unit: "prototypes", label: "Delivered" },
     },
+    {
+      title: "Feature Velocity",
+      desc: "Maintained high delivery standards across BP Pulse, R-One, and Fleet modules throughout the year.",
+      stat: { value: 120, prefix: "", unit: "+ User Stories", label: "Delivered" },
+    },
   ],
   steamAMapping: [
     {
@@ -178,8 +183,8 @@ export const SLIDE_CONTENT = {
         label: "MOBILE TEAM",
         icon: "smartphone",
         skills: [
-          { id: "mobile-1", label: "Build Automation", desc: "Automated the build process for delivering iOS and Android builds to the QA team.", status: "unlocked" },
-          { id: "mobile-2", label: "Mobile Team Internal Goals", desc: "Monorepo setup for the Network layer and Git secrets.", status: "unlocked" },
+          { id: "mobile-1", label: "Mobile Team Internal Goals", desc: "Monorepo setup for the Network layer and Git secrets.", status: "in-progress" },
+          { id: "mobile-2", label: "Mobile Automation", desc: "Mentoring Sree Yeswanth to streamline the automation process for the mobile team", status: "unlocked" },
           { id: "mobile-3", label: "New Client Onboarding", desc: "Scripted the onboarding process for new clients with custom app flavors.", status: "unlocked" },
         ]
       },

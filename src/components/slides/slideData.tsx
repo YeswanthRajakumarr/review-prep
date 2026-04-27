@@ -187,7 +187,7 @@ const FlipCard = ({
 
 // ───────────────── SLIDES ─────────────────
 
-const TOTAL_PAGES = 11;
+const TOTAL_PAGES = 12;
 
 const TitleSlide = () => {
   const { titleSlide } = SLIDE_CONTENT;
@@ -338,7 +338,7 @@ const BusinessOutcomesSlide = () => {
   }, []);
 
   return (
-    <SlideLayout pageNumber={3} totalPages={TOTAL_PAGES} theme="mint">
+    <SlideLayout pageNumber={4} totalPages={TOTAL_PAGES} theme="mint">
       <div className="flex flex-col h-full">
         <div className="mb-4 animate-fade-up">
           <div className="flex items-center gap-6 mb-1">
@@ -368,7 +368,7 @@ const BusinessOutcomesSlide = () => {
 const SteamAMappingSlide = () => {
   const [flipped, setFlipped] = useState<number | null>(null);
   return (
-    <SlideLayout pageNumber={4} totalPages={TOTAL_PAGES} theme="dark">
+    <SlideLayout pageNumber={9} totalPages={TOTAL_PAGES} theme="dark">
       <div className="flex flex-col h-full">
         <div className="mb-8 animate-fade-up">
           <div className="flex items-center gap-6 mb-2">
@@ -413,7 +413,7 @@ const LearningsSlide = () => (
 );
 
 const GoalsAndTeamSlide = () => (
-  <SlideLayout pageNumber={6} totalPages={TOTAL_PAGES} theme="mint">
+  <SlideLayout pageNumber={7} totalPages={TOTAL_PAGES} theme="mint">
     <SectionTitle>Others</SectionTitle>
     <div className="space-y-10 mt-12">
       {SLIDE_CONTENT.goalsAndTeam.map((item, idx) => (
@@ -455,7 +455,7 @@ const ThankYouSlide = () => {
   }, []);
 
   return (
-    <SlideLayout pageNumber={7} totalPages={TOTAL_PAGES} variant="title" theme="dark">
+    <SlideLayout pageNumber={12} totalPages={TOTAL_PAGES} variant="title" theme="dark">
       <div className="flex flex-col h-full items-center justify-center text-center">
         <div className="animate-fade-up">
           <img src={irisLogo} alt="Iris Logo" className="h-[120px] object-contain mb-8 mx-auto" />
@@ -923,7 +923,7 @@ const renderCustomAxisTick = ({ payload, x, y, textAnchor, stroke, radius }: any
 };
 
 const RadarChartSlide = () => (
-  <SlideLayout pageNumber={9} totalPages={TOTAL_PAGES} theme="dark">
+  <SlideLayout pageNumber={10} totalPages={TOTAL_PAGES} theme="dark">
     <SectionTitle>Leadership Attributes</SectionTitle>
     <div className="flex-1 flex items-center justify-center -mt-12 w-full h-full animate-fade-up">
       <div className="w-full max-w-[1000px] h-[700px] relative flex items-center justify-center bg-slide-panel/40 border border-slide-line/10 rounded-3xl p-8 shadow-2xl backdrop-blur-sm">
@@ -976,7 +976,7 @@ const RadarChartSlide = () => (
 );
 
 const WhatsNextSlide = () => (
-  <SlideLayout pageNumber={10} totalPages={TOTAL_PAGES} theme="mint">
+  <SlideLayout pageNumber={11} totalPages={TOTAL_PAGES} theme="mint">
     <SectionTitle>What's Next</SectionTitle>
     <div className="space-y-10 mt-12">
       {SLIDE_CONTENT.whatsNext.map((item, idx) => (
