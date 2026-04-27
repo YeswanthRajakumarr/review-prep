@@ -116,16 +116,12 @@ export const SLIDE_CONTENT = {
   ],
   goalsAndTeam: [
     {
-      title: "Promise Wall: Product Hunt Launch",
-      desc: "Partially delivered. Developing an indie app to improve developer posture. Optimizing battery usage with a goal to publish on Product Hunt this year.",
+      title: "Promise Wall: Product Hunt Launch by 2027",
+      desc: "On track. Developing an indie app to improve developer posture. Currently workign on optimising battery usage to make it more efficient with a goal to publish on Product Hunt this year.",
     },
     {
       title: "Nurturing Team Members",
       desc: "Created personalized roadmaps for my reportees (and others) detailing what to learn and how to incorporate it into their day-to-day work.",
-    },
-    {
-      title: "Startup Factory Focus",
-      desc: "Did not deliver results under Startup Factory this year, choosing to prioritize critical core product stability and delivery.",
     },
   ],
   contributionTree: {

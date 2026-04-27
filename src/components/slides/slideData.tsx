@@ -16,6 +16,17 @@ import roneLogo from "@/assets/rone.png";
 import bpLogo from "@/assets/bp-pulse-logo.png";
 import aiLogo from "@/assets/ai-iniatives.png";
 
+import prometheusLogo from "@/assets/tools/Prometheus.png";
+import rnLogo from "@/assets/tools/React-Native.png";
+import adoLogo from "@/assets/tools/ado.png";
+import airshipLogo from "@/assets/tools/airship.png";
+import appiumLogo from "@/assets/tools/appium.png";
+import expoLogo from "@/assets/tools/expo.png";
+import flutterLogo from "@/assets/tools/flutter.png";
+import grafanaLogo from "@/assets/tools/grafana.png";
+import graphqlLogo from "@/assets/tools/graphQL.png";
+import langchainLogo from "@/assets/tools/langchain.png";
+
 const SectionTitle = ({ children }: { children: ReactNode }) => (
   <h1 className="font-mono-display text-[64px] leading-tight text-slide-mint animate-fade-up mb-12">
     {children}
@@ -772,6 +783,49 @@ const ContributionTreeSlide = () => {
   );
 };
 
+const TOOLS = [
+  { name: "React Native", logo: rnLogo },
+  { name: "Flutter", logo: flutterLogo },
+  { name: "Expo", logo: expoLogo },
+  { name: "GraphQL", logo: graphqlLogo },
+  { name: "Appium", logo: appiumLogo },
+  { name: "LangChain", logo: langchainLogo },
+  { name: "Airship", logo: airshipLogo },
+  { name: "Prometheus", logo: prometheusLogo },
+  { name: "Grafana", logo: grafanaLogo },
+  { name: "Azure DevOps", logo: adoLogo },
+];
+
+const KeyLearningsToolsSlide = () => (
+  <SlideLayout pageNumber={6} totalPages={TOTAL_PAGES} theme="light" variant="plain">
+    <PlainSectionTitle>Tools added to my Arsenal this year</PlainSectionTitle>
+    <div className="flex-1 flex flex-col justify-center -mt-8 pb-12">
+      <div className="grid grid-cols-5 gap-8 mx-auto w-full max-w-[1300px]">
+        {TOOLS.map((tool, idx) => (
+          <div 
+            key={tool.name}
+            className={`animate-fade-up-delay-${Math.min((idx % 5) + 1, 5)} flex flex-col items-center justify-center p-8 bg-white border border-slide-line/15 rounded-2xl shadow-[0_8px_30px_rgba(0,0,0,0.04)] relative overflow-hidden`}
+          >
+            <div className="h-[90px] w-full flex items-center justify-center mb-6">
+              <img 
+                src={tool.logo} 
+                alt={tool.name} 
+                className="max-h-full max-w-[85%] object-contain" 
+              />
+            </div>
+            
+            <div className="w-8 h-px bg-slide-cyan mb-5" />
+            
+            <p className="font-mono-display text-[15px] text-black font-semibold text-center tracking-widest uppercase">
+              {tool.name}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </SlideLayout>
+);
+
 export const slides: { id: string; title: string; component: () => JSX.Element }[] = [
   { id: "title", title: "Year in Review", component: TitleSlide },
   { id: "best-deliverables", title: "Best Deliverables", component: BestDeliverablesSlide },
@@ -779,6 +833,7 @@ export const slides: { id: string; title: string; component: () => JSX.Element }
   { id: "business-outcomes", title: "Business Outcomes", component: BusinessOutcomesSlide },
   { id: "steam-a-qualities", title: "Steam-A Qualities", component: SteamAMappingSlide },
   { id: "learnings", title: "Key Learnings", component: LearningsSlide },
+  { id: "learnings-tools", title: "Tools & Tech", component: KeyLearningsToolsSlide },
   { id: "goals-team", title: "Goals & Nurturing", component: GoalsAndTeamSlide },
   { id: "thank-you", title: "Thank You", component: ThankYouSlide },
 ];
