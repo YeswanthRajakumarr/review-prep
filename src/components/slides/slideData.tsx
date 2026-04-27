@@ -1,4 +1,6 @@
-import { ReactNode, useState } from "react";
+import { ReactNode, useState, useEffect } from "react";
+import confetti from "canvas-confetti";
+
 import { SlideLayout } from "./SlideLayout";
 import { SLIDE_CONTENT } from "./content";
 import {
@@ -95,30 +97,73 @@ const DeliverableCard = ({
   </div>
 );
 
-const RatingRow = ({
+const FlipCard = ({
   label,
   rating,
   desc,
   delay = 0,
-}: { label: string; rating: string; desc: string; delay?: number }) => {
+  isFlipped,
+  onFlip,
+}: { label: string; rating: string; desc: string; delay?: number; isFlipped: boolean; onFlip: () => void }) => {
   const score = parseFloat(rating);
+  const pct = (score / 5) * 100;
+  const [hovered, setHovered] = useState(false);
+
   return (
-    <div className={`animate-fade-up-delay-${Math.min(delay, 5)}`}>
-      <div className="flex items-baseline justify-between gap-4 mb-2">
-        <h3 className="font-mono-display text-[28px] font-bold text-slide-text">
-          {label}
-        </h3>
-        <span className="font-mono-display text-[28px] font-bold text-slide-mint">
-          {rating} <span className="text-[20px] text-slide-muted">/ 5</span>
-        </span>
-      </div>
-      <div className="h-[6px] w-full bg-slide-panel rounded-full overflow-hidden mb-3">
+    <div
+      className={`animate-fade-up-delay-${Math.min(delay, 5)} cursor-pointer h-full`}
+      style={{ perspective: '1200px' }}
+      onClick={onFlip}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+    >
+      <div
+        className="relative w-full h-full transition-transform duration-700"
+        style={{ transformStyle: 'preserve-3d', transform: isFlipped ? 'rotateY(180deg)' : 'rotateY(0deg)' }}
+      >
+        {/* FRONT */}
         <div
-          className="h-full bg-gradient-mint rounded-full transition-all duration-1000 ease-out"
-          style={{ width: `${(score / 5) * 100}%` }}
-        />
+          className="absolute inset-0 rounded-2xl bg-slide-panel border border-slide-line/20 p-8 flex flex-col justify-between overflow-hidden"
+          style={{ backfaceVisibility: 'hidden' }}
+        >
+          {/* Glow accent */}
+          <div className="absolute top-0 left-0 w-full h-[3px] bg-gradient-to-r from-slide-cyan via-slide-mint to-transparent" />
+
+          <div className="flex items-start justify-between gap-4">
+            <h3 className="font-mono-display text-[26px] font-bold text-slide-text leading-tight">{label}</h3>
+            <span className="font-mono-display text-[42px] font-bold text-slide-mint leading-none shrink-0">
+              {rating}<span className="text-[20px] text-slide-muted">/5</span>
+            </span>
+          </div>
+
+          <div>
+            <div className="h-[8px] w-full bg-black/40 rounded-full overflow-hidden mb-3">
+              <div
+                className="h-full rounded-full transition-all duration-700 ease-out"
+                style={{
+                  width: hovered || isFlipped ? `${pct}%` : '0%',
+                  background: `linear-gradient(90deg, hsl(var(--slide-cyan)), hsl(var(--slide-mint)))`,
+                  boxShadow: `0 0 12px hsl(var(--slide-mint) / 0.5)`,
+                }}
+              />
+            </div>
+            <p className="font-mono-display text-[14px] text-slide-muted tracking-widest uppercase">Click to see detail →</p>
+          </div>
+        </div>
+
+        {/* BACK */}
+        <div
+          className="absolute inset-0 rounded-2xl bg-[#0b141a] border border-slide-cyan/30 p-8 flex flex-col justify-between overflow-hidden"
+          style={{ backfaceVisibility: 'hidden', transform: 'rotateY(180deg)' }}
+        >
+          <div className="absolute top-0 left-0 w-full h-[3px] bg-gradient-to-r from-slide-mint via-slide-cyan to-transparent" />
+          <div className="absolute top-4 right-6 font-mono-display text-[48px] font-bold text-slide-mint/10 leading-none select-none">{rating}</div>
+
+          <h3 className="font-mono-display text-[22px] font-bold text-slide-cyan tracking-widest uppercase">{label}</h3>
+          <p className="font-sans-body text-[19px] text-slide-text/90 leading-relaxed">{desc}</p>
+          <p className="font-mono-display text-[13px] text-slide-muted tracking-widest uppercase">← Click to flip back</p>
+        </div>
       </div>
-      <p className="font-sans-body text-[20px] text-slide-muted leading-snug">{desc}</p>
     </div>
   );
 };
@@ -161,60 +206,178 @@ const TitleSlide = () => {
   );
 };
 
+
 const BestDeliverablesSlide = () => (
   <SlideLayout pageNumber={2} totalPages={TOTAL_PAGES} theme="light" variant="plain">
-    <PlainSectionTitle>Best Deliverables of the Year</PlainSectionTitle>
-    <div className="grid grid-cols-3 gap-8 mt-12 mx-4">
-      {SLIDE_CONTENT.bestDeliverables.map((item, idx) => (
-        <DeliverableCard
-          key={item.id}
-          title={item.title}
-          logo={
-            item.id === "bp" ? bpLogo :
-              item.id === "rone" ? roneLogo :
-                item.id === "ai" ? aiLogo :
-                  undefined
-          }
-          bullets={item.bullets}
-          delay={idx + 1}
-        />
-      ))}
+    <div className="flex flex-col h-full -mt-4">
+      <PlainSectionTitle>Best Deliverables of the Year</PlainSectionTitle>
+
+      <div className="grid grid-cols-3 gap-6 flex-1 mt-4">
+        {SLIDE_CONTENT.bestDeliverables.map((item, idx) => {
+          const logo = item.id === "bp" ? bpLogo : item.id === "rone" ? roneLogo : item.id === "ai" ? aiLogo : undefined;
+          return (
+            <div
+              key={item.id}
+              className={`animate-fade-up-delay-${Math.min(idx + 1, 5)} relative rounded-2xl bg-white border border-slide-line/15 shadow-[0_8px_40px_rgba(0,0,0,0.07)] flex flex-col overflow-hidden group hover:-translate-y-1 transition-transform duration-300`}
+            >
+              {/* Top accent bar using theme gradient */}
+              <div className="absolute top-0 left-0 right-0 h-[4px] bg-gradient-mint" />
+
+              <div className="flex flex-col h-full p-10 pt-12">
+                {/* Logo */}
+                {logo && (
+                  <div className="mb-8">
+                    <div className="bg-slide-panel rounded-xl p-5 inline-flex border border-slide-line/10">
+                      <img src={logo} alt={item.title} className="h-[80px] w-auto object-contain" />
+                    </div>
+                  </div>
+                )}
+
+                {/* Title */}
+                <h2 className="font-sans-body text-[32px] font-bold text-black leading-tight mb-4">
+                  {item.title}
+                </h2>
+
+                {/* Cyan divider */}
+                <div className="h-[3px] w-12 bg-slide-cyan rounded-full mb-6" />
+
+                {/* Bullets */}
+                <ul className="space-y-5 flex-1">
+                  {item.bullets.map((b, i) => (
+                    <li key={i} className="flex items-start gap-4 font-sans-body text-[22px] text-black/75 leading-snug">
+                      <span className="mt-2 w-2 h-2 rounded-full bg-slide-cyan shrink-0" />
+                      {b}
+                    </li>
+                  ))}
+                </ul>
+
+                {/* Footer index */}
+                <p className="font-mono-display text-[13px] tracking-[0.25em] uppercase text-slide-cyan/60 mt-8 border-t border-slide-line/10 pt-4">
+                  {idx + 1} of {SLIDE_CONTENT.bestDeliverables.length} · Key Deliverable
+                </p>
+              </div>
+            </div>
+          );
+        })}
+      </div>
     </div>
   </SlideLayout>
 );
 
-const BusinessOutcomesSlide = () => (
-  <SlideLayout pageNumber={3} totalPages={TOTAL_PAGES} theme="mint">
-    <SectionTitle>Meaningful Business Outcomes</SectionTitle>
-    <div className="space-y-10 mt-12">
-      {SLIDE_CONTENT.businessOutcomes.map((item, idx) => (
-        <Bullet
-          key={idx}
-          title={item.title}
-          desc={item.desc}
-          delay={idx + 1}
-        />
-      ))}
-    </div>
-  </SlideLayout>
-);
+const useCountUp = (target: number, duration = 1800, active = true) => {
+  const [count, setCount] = useState(0);
+  useEffect(() => {
+    if (!active) return;
+    let start: number | null = null;
+    const step = (timestamp: number) => {
+      if (!start) start = timestamp;
+      const progress = Math.min((timestamp - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3); // ease-out-cubic
+      setCount(Math.floor(eased * target));
+      if (progress < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }, [target, duration, active]);
+  return count;
+};
 
-const SteamAMappingSlide = () => (
-  <SlideLayout pageNumber={4} totalPages={TOTAL_PAGES} theme="dark">
-    <SectionTitle>Mapping to Steam-A Qualities</SectionTitle>
-    <div className="grid grid-cols-2 gap-x-16 gap-y-12 mt-6">
-      {SLIDE_CONTENT.steamAMapping.map((item, idx) => (
-        <RatingRow
-          key={idx}
-          label={item.label}
-          rating={item.rating}
-          desc={item.desc}
-          delay={idx + 1}
-        />
-      ))}
+const ImpactCard = ({
+  title, desc, stat, delay, active,
+}: {
+  title: string; desc: string;
+  stat: { value: number; prefix: string; unit: string; label: string };
+  delay: number; active: boolean;
+}) => {
+  const count = useCountUp(stat.value, 1600, active);
+  return (
+    <div className={`animate-fade-up-delay-${Math.min(delay, 5)} bg-white/10 backdrop-blur-sm border border-white/20 rounded-xl p-5 flex flex-col gap-3 relative overflow-hidden group hover:bg-white/15 transition-colors duration-300`}>
+      {/* Accent */}
+      <div className="absolute top-0 left-0 w-full h-[3px] bg-gradient-to-r from-white/80 via-slide-cyan/60 to-transparent" />
+
+      {/* Big stat */}
+      <div className="flex items-baseline gap-1 leading-none">
+        {stat.prefix && <span className="font-mono-display text-[26px] font-bold text-white/70">{stat.prefix}</span>}
+        <span className="font-mono-display text-[52px] font-bold text-white tracking-tight" style={{ textShadow: '0 0 30px rgba(255,255,255,0.3)' }}>
+          {count.toLocaleString()}
+        </span>
+        {stat.unit && <span className="font-mono-display text-[28px] font-bold text-slide-cyan">{stat.unit}</span>}
+      </div>
+
+      <p className="font-mono-display text-[13px] text-white/50 tracking-widest uppercase -mt-2">{stat.label}</p>
+
+      <div className="h-px w-full bg-white/15" />
+
+      <h3 className="font-mono-display text-[18px] font-bold text-white leading-tight">{title}</h3>
+      <p className="font-sans-body text-[16px] text-white/75 leading-relaxed">{desc}</p>
     </div>
-  </SlideLayout>
-);
+  );
+};
+
+const BusinessOutcomesSlide = () => {
+  const [active, setActive] = useState(false);
+  useEffect(() => {
+    const t = setTimeout(() => setActive(true), 300);
+    return () => clearTimeout(t);
+  }, []);
+
+  return (
+    <SlideLayout pageNumber={3} totalPages={TOTAL_PAGES} theme="mint">
+      <div className="flex flex-col h-full">
+        <div className="mb-4 animate-fade-up">
+          <div className="flex items-center gap-6 mb-1">
+            <div className="w-[6px] h-[44px] bg-white/60 rounded-full" />
+            <h1 className="font-mono-display text-[48px] text-white leading-tight">Meaningful Business Outcomes</h1>
+          </div>
+          <p className="font-mono-display text-[14px] text-white/50 tracking-widest uppercase ml-10">Real impact · Real numbers</p>
+        </div>
+
+        <div className="grid grid-cols-3 gap-4 flex-1">
+          {SLIDE_CONTENT.businessOutcomes.map((item, idx) => (
+            <ImpactCard
+              key={idx}
+              title={item.title}
+              desc={item.desc}
+              stat={item.stat}
+              delay={idx + 1}
+              active={active}
+            />
+          ))}
+        </div>
+      </div>
+    </SlideLayout>
+  );
+};
+
+const SteamAMappingSlide = () => {
+  const [flipped, setFlipped] = useState<number | null>(null);
+  return (
+    <SlideLayout pageNumber={4} totalPages={TOTAL_PAGES} theme="dark">
+      <div className="flex flex-col h-full">
+        <div className="mb-8 animate-fade-up">
+          <div className="flex items-center gap-6 mb-2">
+            <div className="w-[6px] h-[52px] bg-gradient-to-b from-slide-cyan to-slide-mint rounded-full" />
+            <h1 className="font-mono-display text-[56px] text-slide-mint leading-tight">Mapping to Steam-A Qualities</h1>
+          </div>
+          <p className="font-mono-display text-[18px] text-slide-muted tracking-widest uppercase ml-10">Hover to animate · Click to reveal detail</p>
+        </div>
+
+        <div className="grid grid-cols-3 gap-6 flex-1">
+          {SLIDE_CONTENT.steamAMapping.map((item, idx) => (
+            <FlipCard
+              key={idx}
+              label={item.label}
+              rating={item.rating}
+              desc={item.desc}
+              delay={idx + 1}
+              isFlipped={flipped === idx}
+              onFlip={() => setFlipped(flipped === idx ? null : idx)}
+            />
+          ))}
+        </div>
+      </div>
+    </SlideLayout>
+  );
+};
 
 const LearningsSlide = () => (
   <SlideLayout pageNumber={5} totalPages={TOTAL_PAGES} theme="light" variant="plain">
@@ -250,6 +413,30 @@ const GoalsAndTeamSlide = () => (
 
 const ThankYouSlide = () => {
   const { thankYouSlide } = SLIDE_CONTENT;
+
+  useEffect(() => {
+    const duration = 3 * 1000;
+    const animationEnd = Date.now() + duration;
+    const defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 100 };
+
+    const interval: any = setInterval(function() {
+      const timeLeft = animationEnd - Date.now();
+
+      if (timeLeft <= 0) {
+        return clearInterval(interval);
+      }
+
+      const particleCount = 50 * (timeLeft / duration);
+      confetti({
+        ...defaults, particleCount,
+        origin: { x: Math.random(), y: Math.random() - 0.2 },
+        colors: ['#00a9b5', '#2be4c5', '#ffffff'] // Theme colors: cyan, mint, white
+      });
+    }, 250);
+
+    return () => clearInterval(interval);
+  }, []);
+
   return (
     <SlideLayout pageNumber={7} totalPages={TOTAL_PAGES} variant="title" theme="dark">
       <div className="flex flex-col h-full items-center justify-center text-center">
@@ -285,11 +472,11 @@ const SKILL_IMAGES: Record<string, string> = {
 
 const ContributionTreeSlide = () => {
   const { contributionTree } = SLIDE_CONTENT;
-  const [selectedSkill, setSelectedSkill] = useState(contributionTree.categories[0].skills[0]);
-  const [activeCategory, setActiveCategory] = useState(contributionTree.categories[0]);
+  const [selectedSkill, setSelectedSkill] = useState<typeof contributionTree.categories[0]['skills'][0] | null>(null);
+  const [activeCategory, setActiveCategory] = useState<typeof contributionTree.categories[0] | null>(null);
   const [previewImage, setPreviewImage] = useState<string | null>(null);
 
-  const icons: Record<string, any> = {
+  const icons: Record<string, React.ElementType> = {
     zap: Zap,
     wrench: Wrench,
     cpu: Cpu,
@@ -315,10 +502,9 @@ const ContributionTreeSlide = () => {
   };
 
   const categories = getCategoryLayout();
-  const activeCatLayout = categories.find(c => c.id === activeCategory.id)!;
-
-  const getSkillLayout = (catLayout: any) => {
-    return catLayout.skills.map((skill: any, index: number) => {
+  const activeCatLayout = activeCategory ? categories.find(c => c.id === activeCategory.id) : null;
+  const getSkillLayout = (catLayout: typeof contributionTree.categories[0] & { angleRad: number, x: number, y: number }) => {
+    return catLayout.skills.map((skill: typeof contributionTree.categories[0]['skills'][0], index: number) => {
       let r, aOffsetDeg, parentIndex;
       const len = catLayout.skills.length;
 
@@ -347,7 +533,7 @@ const ContributionTreeSlide = () => {
     });
   };
 
-  const activeSkills = getSkillLayout(activeCatLayout);
+  const activeSkills = activeCatLayout ? getSkillLayout(activeCatLayout) : [];
 
   return (
     <SlideLayout pageNumber={3} totalPages={TOTAL_PAGES} theme="dark">
@@ -388,16 +574,17 @@ const ContributionTreeSlide = () => {
 
           <div className="relative w-[1000px] h-[1000px]">
             {/* SVG Overlay for Lines and Ring */}
-            <svg key={activeCategory.id} className="absolute inset-0 w-full h-full pointer-events-none" viewBox="-500 -500 1000 1000">
+            <svg key={activeCategory?.id ?? 'none'} className="absolute inset-0 w-full h-full pointer-events-none" viewBox="-500 -500 1000 1000">
               {/* Central Ring Background */}
               <circle cx="0" cy="0" r={R_RING} fill="none" stroke="#12222b" strokeWidth="12" />
               <circle cx="0" cy="0" r={R_RING} fill="none" stroke="rgba(0,169,181,0.15)" strokeWidth="3" />
 
               {/* Lines connecting skills */}
-              {activeSkills.map((skill: any) => {
+              {activeSkills.map((skill: ReturnType<typeof getSkillLayout>[0]) => {
                 const parent = skill.parentIndex === -1 ? activeCatLayout : activeSkills[skill.parentIndex];
                 const isUnlocked = skill.status === "unlocked";
-                const isSelected = selectedSkill.id === skill.id;
+                const isSelected = selectedSkill?.id === skill.id;
+
 
                 return (
                   <line
@@ -421,7 +608,8 @@ const ContributionTreeSlide = () => {
 
             {/* Category HTML Nodes */}
             {categories.map((cat) => {
-              const isActive = activeCategory.id === cat.id;
+              const isActive = activeCategory?.id === cat.id;
+
               const CategoryIcon = icons[cat.icon] || Info;
               return (
                 <div
@@ -433,7 +621,7 @@ const ContributionTreeSlide = () => {
                     transform: 'translate(-50%, -50%)'
                   }}
                 >
-                  <button
+                  <div
                     onMouseEnter={() => {
                       setActiveCategory(cat);
                       setSelectedSkill(cat.skills[0]);
@@ -443,7 +631,7 @@ const ContributionTreeSlide = () => {
                     `}
                   >
                     <CategoryIcon size={isActive ? 48 : 38} />
-                  </button>
+                  </div>
                   <span className={`absolute top-[calc(100%+20px)] left-1/2 -translate-x-1/2 font-mono-display text-[18px] whitespace-nowrap tracking-widest uppercase transition-colors
                     ${isActive ? "text-slide-cyan font-bold" : "text-slide-cyan/50"}
                   `}>
@@ -454,14 +642,15 @@ const ContributionTreeSlide = () => {
             })}
 
             {/* Skill HTML Nodes */}
-            {activeSkills.map((skill: any) => {
-              const isSelected = selectedSkill.id === skill.id;
+            {activeSkills.map((skill: ReturnType<typeof getSkillLayout>[0]) => {
+              const isSelected = selectedSkill?.id === skill.id;
+
               const isUnlocked = skill.status === "unlocked";
               const isInProgress = skill.status === "in-progress";
 
               return (
                 <div
-                  key={`${activeCategory.id}-${skill.id}`}
+                  key={`${activeCatLayout?.id}-${skill.id}`}
                   className="absolute z-10 transition-all duration-500 animate-node-pop"
                   style={{
                     left: `calc(50% + ${skill.x}px)`,
@@ -469,7 +658,7 @@ const ContributionTreeSlide = () => {
                     transform: 'translate(-50%, -50%)'
                   }}
                 >
-                  <button
+                  <div
                     onMouseEnter={() => setSelectedSkill(skill)}
                     className={`rounded-full transition-all duration-300 flex items-center justify-center relative cursor-pointer
                       ${isSelected ? "w-14 h-14 bg-lime-400 border-[3px] border-white scale-125 glow-lime z-30" :
@@ -481,7 +670,7 @@ const ContributionTreeSlide = () => {
                     {/* Inner icon/dot */}
                     {isUnlocked && <CheckCircle2 size={isSelected ? 24 : 20} className={isSelected ? "text-black" : "text-lime-500"} />}
                     {skill.status === "locked" && <Lock size={16} className="text-[#555]" />}
-                  </button>
+                  </div>
                 </div>
               );
             })}
@@ -489,8 +678,9 @@ const ContributionTreeSlide = () => {
         </div>
 
         {/* Right Side: Skill Info Panel */}
-        <div key={selectedSkill.id} className="flex-1 flex flex-col justify-center pr-8 animate-scan-in z-30">
-          <div className="bg-[#0b141a]/95 border-[2px] border-slide-cyan/20 p-10 rounded-lg shadow-[0_20px_50px_rgba(0,0,0,0.5)] backdrop-blur-xl relative overflow-hidden">
+        <div className="flex-1 flex flex-col justify-center pr-8 z-30">
+          {selectedSkill ? (
+            <div key={selectedSkill.id} className="animate-scan-in bg-[#0b141a]/95 border-[2px] border-slide-cyan/20 p-10 rounded-lg shadow-[0_20px_50px_rgba(0,0,0,0.5)] backdrop-blur-xl relative overflow-hidden">
             {/* Top scanning line effect inside panel */}
             <div className="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-slide-cyan to-transparent opacity-80" />
             <div className="absolute top-0 right-0 p-4">
@@ -553,17 +743,30 @@ const ContributionTreeSlide = () => {
                 </div>
               )}
             </div>
-          </div>
 
-          <div className="mt-8 flex items-center justify-between px-2">
-            <div className="flex items-center gap-6 text-slide-cyan/40">
-              <Terminal size={20} />
-              <div className="flex gap-1">
-                {[1, 2, 3, 4, 5, 6].map(i => <div key={i} className="w-2 h-1 bg-slide-cyan/30" />)}
+            <div className="mt-8 flex items-center justify-between px-2">
+              <div className="flex items-center gap-6 text-slide-cyan/40">
+                <Terminal size={20} />
+                <div className="flex gap-1">
+                  {[1, 2, 3, 4, 5, 6].map(i => <div key={i} className="w-2 h-1 bg-slide-cyan/30" />)}
+                </div>
               </div>
             </div>
           </div>
+          ) : (
+            /* Empty state — nothing hovered yet */
+            <div className="flex flex-col items-center justify-center gap-6 text-center opacity-40">
+              <div className="w-16 h-16 rounded-full border-2 border-slide-cyan/30 flex items-center justify-center">
+                <Target size={28} className="text-slide-cyan/50" />
+              </div>
+              <div>
+                <p className="font-mono-display text-[18px] text-slide-cyan tracking-widest uppercase mb-2">Hover a node</p>
+                <p className="font-mono-display text-[14px] text-slide-muted tracking-widest uppercase">to explore contributions</p>
+              </div>
+            </div>
+          )}
         </div>
+
       </div>
     </SlideLayout>
   );

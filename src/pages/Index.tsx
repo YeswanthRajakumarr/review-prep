@@ -5,9 +5,12 @@ import { slides } from "@/components/slides/slideData";
 import { Button } from "@/components/ui/button";
 import irisLogo from "@/assets/Iris-Logo.png";
 
+const TIMER_DURATION = 30 * 60; // 25 minutes in seconds
+
 const Index = () => {
   const [current, setCurrent] = useState(0);
   const [isFullscreen, setIsFullscreen] = useState(false);
+  const [timeLeft, setTimeLeft] = useState(TIMER_DURATION);
 
   const total = slides.length;
   const Slide = slides[current].component;
@@ -31,10 +34,29 @@ const Index = () => {
   }, [go, total]);
 
   useEffect(() => {
-    const onFs = () => setIsFullscreen(!!document.fullscreenElement);
+    const onFs = () => {
+      const entering = !!document.fullscreenElement;
+      setIsFullscreen(entering);
+      if (!entering) setTimeLeft(TIMER_DURATION); // reset on exit
+    };
     document.addEventListener("fullscreenchange", onFs);
     return () => document.removeEventListener("fullscreenchange", onFs);
   }, []);
+
+  useEffect(() => {
+    if (!isFullscreen) return;
+    const interval = setInterval(() => {
+      setTimeLeft((t) => (t > 0 ? t - 1 : 0));
+    }, 1000);
+    return () => clearInterval(interval);
+  }, [isFullscreen]);
+
+  const mins = String(Math.floor(timeLeft / 60)).padStart(2, "0");
+  const secs = String(timeLeft % 60).padStart(2, "0");
+  const timerColor =
+    timeLeft <= 60 ? "text-red-400 animate-pulse" :
+    timeLeft <= 300 ? "text-amber-400" :
+    "text-slide-cyan";
 
   const toggleFullscreen = () => {
     if (!document.fullscreenElement) document.documentElement.requestFullscreen();
@@ -143,6 +165,18 @@ const Index = () => {
           </div>
         </section>
       </main>
+
+      {/* Fullscreen Timer — fixed outside slide canvas */}
+      {isFullscreen && (
+        <div className="fixed bottom-6 right-6 z-50 flex items-center gap-3 bg-black/60 backdrop-blur-md border border-white/10 rounded-full px-5 py-2.5">
+          <span className={`font-mono-display text-[22px] font-bold leading-none tracking-widest ${timerColor}`}>
+            {mins}:{secs}
+          </span>
+          <span className="font-mono-display text-[10px] tracking-[0.2em] uppercase text-white/40">
+            {timeLeft === 0 ? "Time's up" : "left"}
+          </span>
+        </div>
+      )}
     </div>
   );
 };

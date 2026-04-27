@@ -35,19 +35,28 @@ export const SLIDE_CONTENT = {
   businessOutcomes: [
     {
       title: "Unblocked BP Pulse Users & Revenue",
-      desc: "Cleared the blocker for 647 German users to add cards, and successfully recovered their outstanding balance of 3k EUR (₹3,24,000).",
+      desc: "Cleared the blocker for 647 German users to add cards, and successfully recovered their outstanding balance.",
+      stat: { value: 3000, prefix: "€ ~", unit: "", label: "Revenue Recovered" },
     },
     {
-      title: "Powy ROne Delivery",
-      desc: "Identified and cleared major blockers ensuring the successful delivery of Powy ROne.",
+      title: "German Users Unblocked",
+      desc: "647 German users were re-enabled to add payment cards and complete their sessions without friction.",
+      stat: { value: 647, prefix: "", unit: "+", label: "Users Unblocked" },
     },
     {
-      title: "Salesforce Integration",
-      desc: "Successfully completed the Salesforce integration with the EMSP backend.",
+      title: "Salesforce + Airship",
+      desc: "Completed Salesforce EMSP integration & Airship personalized CX, delivering two integrations in one cycle.",
+      stat: { value: 2, prefix: "", unit: "x", label: "Integrations Shipped" },
     },
     {
-      title: "Personalized CX",
-      desc: "Integrated Airship to deliver highly personalized coupons and content to users.",
+      title: "Android 16 & RN Version Upgrade",
+      desc: "Cleared the Android 16 compatibility blocker by upgrading the React Native version, ensuring BP Pulse remain store-compliant.",
+      stat: { value: 3, prefix: "", unit: " apps", label: "Future-proofed" },
+    },
+    {
+      title: "AI Initiatives",
+      desc: "Successfully spearheaded new AI initiatives, building intelligent automation to streamline operations and enhance user experience in Iris",
+      stat: { value: 3, prefix: "", unit: "prototypes", label: "Delivered" },
     },
   ],
   steamAMapping: [
@@ -126,10 +135,11 @@ export const SLIDE_CONTENT = {
         label: "BP PULSE",
         icon: "zap",
         skills: [
-          { id: "bp-1", label: "Live Notifications", desc: "Implemented real-time charging status updates for millions of users.", status: "unlocked" },
           { id: "bp-2", label: "CX & User Analytics", desc: "Integrated advanced analytics to track and improve user experience.", status: "unlocked" },
-          { id: "bp-3", label: "Outstanding Balance Blocker", desc: "Automated outstanding balance recovery system.", status: "unlocked" },
-          { id: "bp-4", label: "CDR processing Improvements", desc: "Improved CDR processing to reduce manual intervention.", status: "unlocked" },
+          { id: "bp-1", label: "Live Notifications", desc: "Implemented real-time charging status updates for millions of users.", status: "unlocked" },
+          { id: "bp-3", label: "Android 16 & RN Upgrade", desc: "Enabled Android 16 compatibility by upgrading RN version", status: "unlocked" },
+          { id: "bp-4", label: "Outstanding Balance Blocker", desc: "Automated outstanding balance recovery system.", status: "unlocked" },
+          { id: "bp-5", label: "CDR processing Improvements", desc: "Improved CDR processing to reduce manual intervention.", status: "unlocked" },
         ]
       },
       {
@@ -158,7 +168,8 @@ export const SLIDE_CONTENT = {
         icon: "smartphone",
         skills: [
           { id: "mobile-1", label: "Build Automation", desc: "Automated the build process for the giving iOS and Android builds for QA team", status: "unlocked" },
-          { id: "mobile-2", label: "Performance Improvements", desc: "Created personalized roadmaps for 5+ reportees.", status: "in-progress" },
+          { id: "mobile-2", label: "Mobile Team Internal Goals", desc: "Monorepo setup for Network, Git secrets setup", status: "unlocked" },
+          { id: "mobile-3", label: "New Client Onboarding", desc: "Script for onboarding new clients with new Falvors", status: "unlocked" },
         ]
       }
     ]
