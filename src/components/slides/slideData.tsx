@@ -949,14 +949,14 @@ const RadarChartSlide = () => (
             />
 
             {/* Background reference representing 100% */}
-            <Radar
+            {/* <Radar
               name="Max Reference"
               dataKey="fullMark"
               stroke="#ffffff"
               strokeOpacity={0.1}
               strokeWidth={1}
               fill="transparent"
-            />
+            /> */}
             
             {/* Actual Data */}
             <Radar

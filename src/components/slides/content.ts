@@ -174,7 +174,7 @@ export const SLIDE_CONTENT = {
         icon: "cpu",
         skills: [
           { id: "ai-1", label: "Failed Session Analysis", desc: "Led the initial research and development of AI prototypes.", status: "unlocked" },
-          { id: "ai-2", label: "Iris.Chat", desc: "Chat with CSMS in Natural Language ₹", status: "in-progress" },
+          { id: "ai-2", label: "Iris.Chat", desc: "Chat with your CSMS in Natural Language", status: "in-progress" },
           { id: "ai-3", label: "Voice Agent", desc: "Building an AI-powered voice agent for EV charger interactions and support.", status: "in-progress" },
         ]
       },
@@ -205,14 +205,14 @@ export const SLIDE_CONTENT = {
     { title: "Agentic Iris", desc: "Building agentic capabilities into Iris to handle more complex user queries and actions autonomously." },
   ],
   radarStats: [
-    { subject: "EQ & Empathy", A: 90, fullMark: 100 },
-    { subject: "Vision", A: 88, fullMark: 100 },
+    { subject: "Empathy", A: 90, fullMark: 100 },
+    { subject: "Vision", A: 80, fullMark: 100 },
     { subject: "Credibility", A: 95, fullMark: 100 },
     { subject: "Positivity", A: 94, fullMark: 100 },
-    { subject: "Solution Maker", A: 98, fullMark: 100 },
+    { subject: "Solution Maker", A: 100, fullMark: 100 },
     { subject: "Debonaire", A: 75, fullMark: 100 },
-    { subject: "Fearless", A: 85, fullMark: 100 },
-    { subject: "Resilient", A: 90, fullMark: 100 },
+    { subject: "Fearless", A: 80, fullMark: 100 },
+    { subject: "Resilient", A: 95, fullMark: 100 },
   ],
   testimonials: [
     { text: "Pending testimonial content...", author: "Name", role: "Role" },
