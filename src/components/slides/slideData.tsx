@@ -404,7 +404,7 @@ const CurrentlyOnSlide = () => {
   const items = SLIDE_CONTENT.currentlyOn;
 
   return (
-    <SlideLayout pageNumber={10} totalPages={TOTAL_PAGES} theme="light" variant="plain">
+    <SlideLayout pageNumber={11} totalPages={TOTAL_PAGES} theme="light" variant="plain">
       <div className="flex flex-col h-full">
 
         {/* ── Header bar ── */}
@@ -490,16 +490,6 @@ const CurrentlyOnSlide = () => {
             );
           })}
         </div>
-
-        {/* ── Footer ── */}
-        <div className="flex items-center gap-3 mt-6 animate-fade-up">
-          <div className="h-px flex-1 bg-black/15" />
-          <span className="font-mono-display text-[11px] text-black/50 tracking-widest uppercase">
-            Sprint · Q1 2025
-          </span>
-          <div className="h-px flex-1 bg-black/15" />
-        </div>
-
       </div>
     </SlideLayout>
   );
@@ -524,7 +514,7 @@ const LearningsSlide = () => (
 );
 
 const GoalsAndTeamSlide = () => (
-  <SlideLayout pageNumber={7} totalPages={TOTAL_PAGES} theme="mint">
+  <SlideLayout pageNumber={8} totalPages={TOTAL_PAGES} theme="mint">
     <SectionTitle>Other Highlights</SectionTitle>
     <div className="space-y-10 mt-12">
       {SLIDE_CONTENT.goalsAndTeam.map((item, idx) => (
@@ -595,15 +585,17 @@ const ThankYouSlide = () => {
 
 const TeamSlide = () => (
   <SlideLayout pageNumber={13} totalPages={TOTAL_PAGES} theme="dark">
-    {/* Full-bleed image — overrides the SlideLayout padding by breaking out with negative margin */}
-    <div className="absolute inset-0 overflow-hidden">
-      <img
-        src={teamPhoto}
-        alt="Team Photo"
-        className="w-full h-full object-cover"
-      />
-      {/* Subtle dark vignette at the edges so any page indicator stays readable */}
-      <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-black/20 pointer-events-none" />
+    {/* Large Focal Image with Premium Rounded Frame */}
+    <div className="absolute inset-0 p-10 flex items-center justify-center">
+      <div className="relative w-full h-full rounded-[40px] overflow-hidden shadow-[0_20px_80px_rgba(0,0,0,0.4)] border border-white/5">
+        <img
+          src={teamPhoto}
+          alt="Team Photo"
+          className="w-full h-full object-cover"
+        />
+        {/* Subtle vignette for legibility */}
+        <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-black/20 pointer-events-none" />
+      </div>
     </div>
   </SlideLayout>
 );
@@ -976,7 +968,7 @@ const TestimonialsSlide = () => {
   const prev = () => setCurrent((c) => (c - 1 + images.length) % images.length);
 
   return (
-    <SlideLayout pageNumber={8} totalPages={TOTAL_PAGES} theme="dark">
+    <SlideLayout pageNumber={7} totalPages={TOTAL_PAGES} theme="dark">
       <SectionTitle>What Others Say</SectionTitle>
 
       <div className="flex-1 flex flex-col items-center justify-center -mt-8 relative animate-fade-up">
@@ -991,10 +983,10 @@ const TestimonialsSlide = () => {
                 src={img}
                 alt={`Testimonial ${i + 1}`}
                 className={`absolute w-full h-full object-contain p-2 transition-all duration-700 ease-out ${i === current
-                    ? "opacity-100 translate-x-0 scale-100"
-                    : i < current
-                      ? "opacity-0 -translate-x-12 scale-95 pointer-events-none"
-                      : "opacity-0 translate-x-12 scale-95 pointer-events-none"
+                  ? "opacity-100 translate-x-0 scale-100"
+                  : i < current
+                    ? "opacity-0 -translate-x-12 scale-95 pointer-events-none"
+                    : "opacity-0 translate-x-12 scale-95 pointer-events-none"
                   }`}
               />
             ))}
@@ -1100,7 +1092,7 @@ const RadarChartSlide = () => (
 );
 
 const WhatsNextSlide = () => (
-  <SlideLayout pageNumber={11} totalPages={TOTAL_PAGES} theme="mint">
+  <SlideLayout pageNumber={12} totalPages={TOTAL_PAGES} theme="mint">
     <SectionTitle>What's Next</SectionTitle>
     <div className="space-y-10 mt-12">
       {SLIDE_CONTENT.whatsNext.map((item, idx) => (
@@ -1122,11 +1114,11 @@ export const slides: { id: string; title: string; component: () => JSX.Element }
   { id: "business-outcomes", title: "Business Outcomes", component: BusinessOutcomesSlide },
   { id: "learnings", title: "Key Learnings", component: LearningsSlide },
   { id: "learnings-tools", title: "Tools & Tech", component: KeyLearningsToolsSlide },
-  { id: "goals-team", title: "Goals & Nurturing", component: GoalsAndTeamSlide },
   { id: "testimonials", title: "Testimonials", component: TestimonialsSlide },
+  { id: "goals-team", title: "Goals & Nurturing", component: GoalsAndTeamSlide },
   { id: "steam-a-qualities", title: "Steam-A Qualities", component: SteamAMappingSlide },
-  { id: "currently-on", title: "What's Currently Going On?", component: CurrentlyOnSlide },
   { id: "attributes", title: "Core Attributes", component: RadarChartSlide },
+  { id: "currently-on", title: "What's Currently Going On?", component: CurrentlyOnSlide },
   { id: "whats-next", title: "What's Next", component: WhatsNextSlide },
   { id: "team", title: "The Team", component: TeamSlide },
   { id: "thank-you", title: "Thank You", component: ThankYouSlide },

@@ -59,7 +59,7 @@ export const SlideLayout = ({ children, pageNumber, totalPages, variant = "defau
         <div className={`absolute bottom-0 left-0 right-0 h-[60px] flex items-center justify-between px-12 font-mono-display text-[18px] z-20 ${
           isPlain ? 'bg-black/5 text-black/60' : 'bg-slide-footer text-slide-text/90'
         }`}>
-          <span className="w-1/3 text-left">26-Apr-26</span>
+          <span className="w-1/3 text-left">28-Apr-2026</span>
           
           <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
             <span className="tracking-wider text-[16px]">www.iris.steam-a.com</span>
