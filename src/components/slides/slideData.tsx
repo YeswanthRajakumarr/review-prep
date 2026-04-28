@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 
 import irisLogo from "@/assets/Iris-Logo.png";
+import teamPhoto from "@/assets/team.jpg";
 import imgLiveNotifications from "@/assets/contributions/live-notifications.png";
 import imgRoneRbac from "@/assets/contributions/rone-rbac.png";
 
@@ -187,7 +188,7 @@ const FlipCard = ({
 
 // ───────────────── SLIDES ─────────────────
 
-const TOTAL_PAGES = 13;
+const TOTAL_PAGES = 14;
 
 const TitleSlide = () => {
   const { titleSlide } = SLIDE_CONTENT;
@@ -565,7 +566,7 @@ const ThankYouSlide = () => {
   }, []);
 
   return (
-    <SlideLayout pageNumber={13} totalPages={TOTAL_PAGES} variant="title" theme="dark">
+    <SlideLayout pageNumber={14} totalPages={TOTAL_PAGES} variant="title" theme="dark">
       <div className="flex flex-col h-full items-center justify-center text-center">
         <div className="animate-fade-up">
           <img src={irisLogo} alt="Iris Logo" className="h-[120px] object-contain mb-8 mx-auto" />
@@ -591,6 +592,21 @@ const ThankYouSlide = () => {
     </SlideLayout>
   );
 };
+
+const TeamSlide = () => (
+  <SlideLayout pageNumber={13} totalPages={TOTAL_PAGES} theme="dark">
+    {/* Full-bleed image — overrides the SlideLayout padding by breaking out with negative margin */}
+    <div className="absolute inset-0 overflow-hidden">
+      <img
+        src={teamPhoto}
+        alt="Team Photo"
+        className="w-full h-full object-cover"
+      />
+      {/* Subtle dark vignette at the edges so any page indicator stays readable */}
+      <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-black/20 pointer-events-none" />
+    </div>
+  </SlideLayout>
+);
 
 const SKILL_IMAGES: Record<string, string> = {
   "bp-1": imgLiveNotifications,
@@ -688,7 +704,7 @@ const ContributionTreeSlide = () => {
       )}
 
       <div className="absolute top-8 left-12 z-20">
-        <img src={irisLogo} alt="Iris Logo" className="h-12 object-contain" />
+        <img src={irisLogo} alt="Iris Logo" className="h-20 object-contain" />
       </div>
 
       <div className="absolute inset-0 bg-[#060a0d] watch-dogs-grid pointer-events-none" />
@@ -1112,5 +1128,6 @@ export const slides: { id: string; title: string; component: () => JSX.Element }
   { id: "currently-on", title: "What's Currently Going On?", component: CurrentlyOnSlide },
   { id: "attributes", title: "Core Attributes", component: RadarChartSlide },
   { id: "whats-next", title: "What's Next", component: WhatsNextSlide },
+  { id: "team", title: "The Team", component: TeamSlide },
   { id: "thank-you", title: "Thank You", component: ThankYouSlide },
 ];
