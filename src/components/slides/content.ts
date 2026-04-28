@@ -28,7 +28,7 @@ export const SLIDE_CONTENT = {
     {
       title: "Data & AI Initiatives",
       bullets: [
-        "Successfully Kickstarted AI initiatives at Steam-A",
+        "Successfully kickstarted AI initiatives at Steam-A",
       ],
       id: "ai",
     },
@@ -143,6 +143,10 @@ export const SLIDE_CONTENT = {
       title: "ISO recertification",
       desc: "Played an instrumental role in the successful ISO recertification of Steam-A on behalf of the AI initiatives.",
     },
+    {
+      title: "Presentation @ BP Pulse Global All Hands",
+      desc: "Presented Live activities to Leadership team @ BP Pulse Global All Hands call",
+    },
   ],
   contributionTree: {
     categories: [
@@ -155,7 +159,7 @@ export const SLIDE_CONTENT = {
           { id: "bp-1", label: "Live Notifications", desc: "Implemented real-time charging status updates for millions of users.", status: "unlocked" },
           { id: "bp-3", label: "Android 16 & RN Upgrade", desc: "Enabled Android 16 compatibility by upgrading the React Native version.", status: "unlocked" },
           { id: "bp-4", label: "Outstanding Balance Blocker", desc: "Automated outstanding balance recovery system.", status: "unlocked" },
-          { id: "bp-5", label: "CDR processing Improvements", desc: "Improved CDR processing to reduce manual intervention.", status: "unlocked" },
+          { id: "bp-5", label: "CDR Processing Improvements", desc: "Improved CDR processing to reduce manual intervention.", status: "unlocked" },
         ]
       },
       {
@@ -202,12 +206,12 @@ export const SLIDE_CONTENT = {
      {
       title: "Mobile Team Hiring",
       tag: "Ongoing",
-      desc: "Conducting interviews for hiring new mobile team member",
+      desc: "Conducting interviews for hiring a new mobile team member",
     },
     {
       title: "BP Pulse Team Onboarding",
       tag: "Ongoing",
-      desc: "Currently onboarding the new BP Pulse team members helping them navigating through ambiguity"
+      desc: "Currently onboarding the new BP Pulse team members, helping them navigate through ambiguity"
     },
     {
       title: "Team AI Upskilling",

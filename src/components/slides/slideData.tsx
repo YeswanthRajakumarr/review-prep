@@ -187,7 +187,7 @@ const FlipCard = ({
 
 // ───────────────── SLIDES ─────────────────
 
-const TOTAL_PAGES = 12;
+const TOTAL_PAGES = 13;
 
 const TitleSlide = () => {
   const { titleSlide } = SLIDE_CONTENT;
@@ -1109,8 +1109,8 @@ export const slides: { id: string; title: string; component: () => JSX.Element }
   { id: "goals-team", title: "Goals & Nurturing", component: GoalsAndTeamSlide },
   { id: "testimonials", title: "Testimonials", component: TestimonialsSlide },
   { id: "steam-a-qualities", title: "Steam-A Qualities", component: SteamAMappingSlide },
-  { id: "attributes", title: "Core Attributes", component: RadarChartSlide },
   { id: "currently-on", title: "What's Currently Going On?", component: CurrentlyOnSlide },
+  { id: "attributes", title: "Core Attributes", component: RadarChartSlide },
   { id: "whats-next", title: "What's Next", component: WhatsNextSlide },
   { id: "thank-you", title: "Thank You", component: ThankYouSlide },
 ];
