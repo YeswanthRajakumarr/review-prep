@@ -396,6 +396,116 @@ const SteamAMappingSlide = () => {
   );
 };
 
+// Progress percentages per item for visual variety
+const ACTIVITY_LEVELS = [95, 75, 30];
+
+const CurrentlyOnSlide = () => {
+  const items = SLIDE_CONTENT.currentlyOn;
+
+  return (
+    <SlideLayout pageNumber={10} totalPages={TOTAL_PAGES} theme="light" variant="plain">
+      <div className="flex flex-col h-full">
+
+        {/* ── Header bar ── */}
+        <div className="flex items-center justify-between mb-10 animate-fade-up">
+          <div className="flex items-center gap-5">
+            <div className="w-[5px] h-[56px] bg-slide-cyan" />
+            <h1 className="font-mono-display text-[54px] text-black leading-none">
+              What's Currently <span className="text-slide-cyan">Going On?</span>
+            </h1>
+          </div>
+
+          {/* Live pill — stronger border & bg */}
+          <div className="flex items-center gap-3 px-5 py-2.5 rounded-full border-2 border-slide-cyan bg-slide-cyan/10">
+            <span className="relative flex h-3 w-3">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-slide-cyan opacity-75" />
+              <span className="relative inline-flex rounded-full h-3 w-3 bg-slide-cyan" />
+            </span>
+            <span className="font-mono-display text-[13px] text-slide-cyan tracking-[0.2em] uppercase font-bold">
+              {items.length} active
+            </span>
+          </div>
+        </div>
+
+        {/* ── Status rows ── */}
+        <div className="flex flex-col flex-1 justify-center gap-0 divide-y-2 divide-black/[0.07]">
+          {items.map((item, idx) => {
+            const level = ACTIVITY_LEVELS[idx % ACTIVITY_LEVELS.length];
+            return (
+              <div
+                key={idx}
+                className={`animate-fade-up-delay-${idx + 1} flex items-center gap-8 py-9 group`}
+              >
+                {/* ── Index — now solid, clearly visible ── */}
+                <div className="w-14 shrink-0 text-right">
+                  <span
+                    className="font-mono-display text-[44px] font-bold leading-none"
+                    style={{ color: 'transparent', WebkitTextStroke: '2px rgba(0,169,181,0.6)' }}
+                  >
+                    {String(idx + 1).padStart(2, '0')}
+                  </span>
+                </div>
+
+                {/* ── Pulse dot ── */}
+                <div className="shrink-0 flex items-center justify-center w-5">
+                  <span className="relative flex h-4 w-4">
+                    <span
+                      className="animate-ping absolute inline-flex h-full w-full rounded-full bg-slide-cyan opacity-60"
+                      style={{ animationDelay: `${idx * 0.4}s` }}
+                    />
+                    <span className="relative inline-flex rounded-full h-4 w-4 bg-slide-cyan shadow-[0_0_12px_rgba(0,169,181,0.7)]" />
+                  </span>
+                </div>
+
+                {/* ── Content ── */}
+                <div className="flex-1 min-w-0">
+                  <h3 className="font-sans-body text-[28px] font-bold text-black leading-tight mb-1.5 group-hover:text-slide-cyan transition-colors duration-300">
+                    {item.title}
+                  </h3>
+                  <p className="font-sans-body text-[18px] text-black/70 leading-snug">
+                    {item.desc}
+                  </p>
+                </div>
+
+                {/* ── Right: Tag + Progress ── */}
+                <div className="shrink-0 flex flex-col items-end gap-3 w-60">
+                  <span className="font-mono-display text-[11px] uppercase tracking-widest px-4 py-1.5 rounded-full bg-black/8 text-black/70 border border-black/15 font-semibold">
+                    {item.tag}
+                  </span>
+                  <div className="w-full">
+                    <div className="flex justify-between mb-2">
+                      <span className="font-mono-display text-[11px] text-black/50 uppercase tracking-widest">Activity</span>
+                      <span className="font-mono-display text-[11px] text-slide-cyan font-bold">{level}%</span>
+                    </div>
+                    <div className="h-2 w-full bg-black/10 rounded-full overflow-hidden">
+                      <div
+                        className="h-full rounded-full bg-gradient-to-r from-slide-cyan to-slide-mint"
+                        style={{ width: `${level}%` }}
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* ── Footer ── */}
+        <div className="flex items-center gap-3 mt-6 animate-fade-up">
+          <div className="h-px flex-1 bg-black/15" />
+          <span className="font-mono-display text-[11px] text-black/50 tracking-widest uppercase">
+            Sprint · Q1 2025
+          </span>
+          <div className="h-px flex-1 bg-black/15" />
+        </div>
+
+      </div>
+    </SlideLayout>
+  );
+};
+
+
+
 const LearningsSlide = () => (
   <SlideLayout pageNumber={5} totalPages={TOTAL_PAGES} theme="light" variant="plain">
     <PlainSectionTitle>Key Learnings & Growth</PlainSectionTitle>
@@ -414,7 +524,7 @@ const LearningsSlide = () => (
 
 const GoalsAndTeamSlide = () => (
   <SlideLayout pageNumber={7} totalPages={TOTAL_PAGES} theme="mint">
-    <SectionTitle>Others</SectionTitle>
+    <SectionTitle>Other Highlights</SectionTitle>
     <div className="space-y-10 mt-12">
       {SLIDE_CONTENT.goalsAndTeam.map((item, idx) => (
         <Bullet
@@ -436,7 +546,7 @@ const ThankYouSlide = () => {
     const animationEnd = Date.now() + duration;
     const defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 100 };
 
-    const interval: any = setInterval(function() {
+    const interval: any = setInterval(function () {
       const timeLeft = animationEnd - Date.now();
 
       if (timeLeft <= 0) {
@@ -455,7 +565,7 @@ const ThankYouSlide = () => {
   }, []);
 
   return (
-    <SlideLayout pageNumber={12} totalPages={TOTAL_PAGES} variant="title" theme="dark">
+    <SlideLayout pageNumber={13} totalPages={TOTAL_PAGES} variant="title" theme="dark">
       <div className="flex flex-col h-full items-center justify-center text-center">
         <div className="animate-fade-up">
           <img src={irisLogo} alt="Iris Logo" className="h-[120px] object-contain mb-8 mx-auto" />
@@ -581,7 +691,7 @@ const ContributionTreeSlide = () => {
         <img src={irisLogo} alt="Iris Logo" className="h-12 object-contain" />
       </div>
 
-          <div className="absolute inset-0 bg-[#060a0d] watch-dogs-grid pointer-events-none" />
+      <div className="absolute inset-0 bg-[#060a0d] watch-dogs-grid pointer-events-none" />
       <div className="absolute inset-0 scanline pointer-events-none" />
 
       <div className="absolute inset-0 z-10 flex pt-20 pb-16 px-8 gap-8 overflow-hidden">
@@ -679,17 +789,17 @@ const ContributionTreeSlide = () => {
                   <div
                     onMouseEnter={() => setSelectedSkill(skill)}
                     className={`rounded-full transition-all duration-300 flex items-center justify-center relative cursor-pointer
-                      ${isSelected 
-                        ? (isUnlocked 
-                            ? "w-14 h-14 bg-lime-400 border-[3px] border-white scale-125 glow-lime z-30" 
-                            : isInProgress 
-                              ? "w-14 h-14 bg-[#0b141a] border-[3px] border-yellow-400 scale-125 shadow-[0_0_20px_rgba(250,204,21,0.5)] z-30 animate-pulse"
-                              : "w-14 h-14 bg-black border-[3px] border-red-500 scale-125 shadow-[0_0_20px_rgba(239,68,68,0.5)] z-30")
-                        : (isUnlocked 
-                            ? "w-12 h-12 bg-white border-[3px] border-lime-400 hover:scale-110" 
-                            : isInProgress 
-                              ? "w-12 h-12 bg-[#0b141a] border-[3px] border-yellow-400/60 hover:border-yellow-400 hover:scale-110 transition-all" 
-                              : "w-10 h-10 bg-black border-[2px] border-[#555] hover:scale-110")
+                      ${isSelected
+                        ? (isUnlocked
+                          ? "w-14 h-14 bg-lime-400 border-[3px] border-white scale-125 glow-lime z-30"
+                          : isInProgress
+                            ? "w-14 h-14 bg-[#0b141a] border-[3px] border-yellow-400 scale-125 shadow-[0_0_20px_rgba(250,204,21,0.5)] z-30 animate-pulse"
+                            : "w-14 h-14 bg-black border-[3px] border-red-500 scale-125 shadow-[0_0_20px_rgba(239,68,68,0.5)] z-30")
+                        : (isUnlocked
+                          ? "w-12 h-12 bg-white border-[3px] border-lime-400 hover:scale-110"
+                          : isInProgress
+                            ? "w-12 h-12 bg-[#0b141a] border-[3px] border-yellow-400/60 hover:border-yellow-400 hover:scale-110 transition-all"
+                            : "w-10 h-10 bg-black border-[2px] border-[#555] hover:scale-110")
                       }
                     `}
                   >
@@ -708,78 +818,78 @@ const ContributionTreeSlide = () => {
         <div className="flex-1 flex flex-col justify-center pr-8 z-30">
           {selectedSkill ? (
             <div key={selectedSkill.id} className="animate-scan-in bg-[#0b141a]/95 border-[2px] border-slide-cyan/20 p-10 rounded-lg shadow-[0_20px_50px_rgba(0,0,0,0.5)] backdrop-blur-xl relative overflow-hidden">
-            {/* Top scanning line effect inside panel */}
-            <div className="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-slide-cyan to-transparent opacity-80" />
-            <div className="absolute top-0 right-0 p-4">
-              <LayoutGrid size={24} className="text-slide-cyan/30" />
-            </div>
-
-            <div className="flex items-center gap-5 mb-8">
-              <div className="w-14 h-14 bg-slide-cyan flex items-center justify-center rounded-md shadow-[0_0_15px_rgba(0,169,181,0.5)]">
-                {selectedSkill.status === "unlocked" ? <CheckCircle2 className="text-white" size={32} /> : <Target className="text-white" size={32} />}
+              {/* Top scanning line effect inside panel */}
+              <div className="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-slide-cyan to-transparent opacity-80" />
+              <div className="absolute top-0 right-0 p-4">
+                <LayoutGrid size={24} className="text-slide-cyan/30" />
               </div>
-              <div>
-                <span className="font-mono-display text-[14px] text-slide-cyan tracking-widest uppercase opacity-80 block mb-1">Contribution Detail</span>
-                <h3 className="font-mono-display text-[46px] text-white leading-none tracking-tight">{selectedSkill.label}</h3>
-              </div>
-            </div>
 
-            <div className="h-px w-full bg-gradient-to-r from-slide-cyan/40 to-transparent mb-8" />
-
-            <p className="font-sans-body text-[24px] text-slide-text/90 leading-relaxed mb-6 min-h-[80px]">
-              {selectedSkill.desc}
-            </p>
-
-            {/* Contribution Screenshot */}
-            {SKILL_IMAGES[selectedSkill.id] && (
-              <div
-                className="mb-6 rounded-lg overflow-hidden border border-slide-cyan/20 shadow-[0_8px_24px_rgba(0,0,0,0.6)] bg-black/40 flex items-center justify-center p-2 cursor-zoom-in group relative"
-                onClick={() => setPreviewImage(SKILL_IMAGES[selectedSkill.id])}
-              >
-                <img
-                  src={SKILL_IMAGES[selectedSkill.id]}
-                  alt={selectedSkill.label}
-                  className="max-h-[200px] w-full object-contain group-hover:scale-[1.02] transition-transform duration-300"
-                />
-                <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/30 rounded-lg">
-                  <span className="font-mono-display text-white text-[14px] tracking-widest uppercase bg-slide-cyan/80 px-4 py-2 rounded-full">Click to expand</span>
+              <div className="flex items-center gap-5 mb-8">
+                <div className="w-14 h-14 bg-slide-cyan flex items-center justify-center rounded-md shadow-[0_0_15px_rgba(0,169,181,0.5)]">
+                  {selectedSkill.status === "unlocked" ? <CheckCircle2 className="text-white" size={32} /> : <Target className="text-white" size={32} />}
+                </div>
+                <div>
+                  <span className="font-mono-display text-[14px] text-slide-cyan tracking-widest uppercase opacity-80 block mb-1">Contribution Detail</span>
+                  <h3 className="font-mono-display text-[46px] text-white leading-none tracking-tight">{selectedSkill.label}</h3>
                 </div>
               </div>
-            )}
 
-            <div className="bg-black/40 p-6 rounded-lg border border-white/5">
-              <div className="flex justify-between items-end">
-                <div>
-                  <span className="font-mono-display text-[14px] text-slide-muted uppercase tracking-[0.2em] block mb-2">Development Status</span>
-                  <div className={`inline-flex px-4 py-1.5 rounded font-mono-display text-[16px] uppercase tracking-widest border
-                    ${selectedSkill.status === "unlocked" ? "bg-lime-400/10 text-lime-400 border-lime-400/40 shadow-[0_0_10px_rgba(163,230,53,0.2)]" :
-                      selectedSkill.status === "in-progress" ? "bg-yellow-400/10 text-yellow-400 border-yellow-400/40" :
-                        "bg-red-400/10 text-red-400 border-red-400/40"}
-                  `}>
-                    {selectedSkill.status === "unlocked" ? "Delivered" : 
-                     selectedSkill.status === "in-progress" ? "In-progress" : "Not Started"}
+              <div className="h-px w-full bg-gradient-to-r from-slide-cyan/40 to-transparent mb-8" />
+
+              <p className="font-sans-body text-[24px] text-slide-text/90 leading-relaxed mb-6 min-h-[80px]">
+                {selectedSkill.desc}
+              </p>
+
+              {/* Contribution Screenshot */}
+              {SKILL_IMAGES[selectedSkill.id] && (
+                <div
+                  className="mb-6 rounded-lg overflow-hidden border border-slide-cyan/20 shadow-[0_8px_24px_rgba(0,0,0,0.6)] bg-black/40 flex items-center justify-center p-2 cursor-zoom-in group relative"
+                  onClick={() => setPreviewImage(SKILL_IMAGES[selectedSkill.id])}
+                >
+                  <img
+                    src={SKILL_IMAGES[selectedSkill.id]}
+                    alt={selectedSkill.label}
+                    className="max-h-[200px] w-full object-contain group-hover:scale-[1.02] transition-transform duration-300"
+                  />
+                  <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/30 rounded-lg">
+                    <span className="font-mono-display text-white text-[14px] tracking-widest uppercase bg-slide-cyan/80 px-4 py-2 rounded-full">Click to expand</span>
                   </div>
                 </div>
-
-
-              </div>
-
-              {selectedSkill.status === "locked" && (
-                <div className="mt-4 pt-4 border-t border-white/10 flex items-center gap-2 text-red-400 font-mono-display text-[14px] uppercase tracking-wider">
-                  <Lock size={16} /> Blocked by prerequisites
-                </div>
               )}
-            </div>
 
-            <div className="mt-8 flex items-center justify-between px-2">
-              <div className="flex items-center gap-6 text-slide-cyan/40">
-                <Terminal size={20} />
-                <div className="flex gap-1">
-                  {[1, 2, 3, 4, 5, 6].map(i => <div key={i} className="w-2 h-1 bg-slide-cyan/30" />)}
+              <div className="bg-black/40 p-6 rounded-lg border border-white/5">
+                <div className="flex justify-between items-end">
+                  <div>
+                    <span className="font-mono-display text-[14px] text-slide-muted uppercase tracking-[0.2em] block mb-2">Development Status</span>
+                    <div className={`inline-flex px-4 py-1.5 rounded font-mono-display text-[16px] uppercase tracking-widest border
+                    ${selectedSkill.status === "unlocked" ? "bg-lime-400/10 text-lime-400 border-lime-400/40 shadow-[0_0_10px_rgba(163,230,53,0.2)]" :
+                        selectedSkill.status === "in-progress" ? "bg-yellow-400/10 text-yellow-400 border-yellow-400/40" :
+                          "bg-red-400/10 text-red-400 border-red-400/40"}
+                  `}>
+                      {selectedSkill.status === "unlocked" ? "Delivered" :
+                        selectedSkill.status === "in-progress" ? "In-progress" : "Not Started"}
+                    </div>
+                  </div>
+
+
+                </div>
+
+                {selectedSkill.status === "locked" && (
+                  <div className="mt-4 pt-4 border-t border-white/10 flex items-center gap-2 text-red-400 font-mono-display text-[14px] uppercase tracking-wider">
+                    <Lock size={16} /> Blocked by prerequisites
+                  </div>
+                )}
+              </div>
+
+              <div className="mt-8 flex items-center justify-between px-2">
+                <div className="flex items-center gap-6 text-slide-cyan/40">
+                  <Terminal size={20} />
+                  <div className="flex gap-1">
+                    {[1, 2, 3, 4, 5, 6].map(i => <div key={i} className="w-2 h-1 bg-slide-cyan/30" />)}
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
           ) : (
             /* Empty state — nothing hovered yet */
             <div className="flex flex-col items-center justify-center gap-6 text-center opacity-40">
@@ -818,20 +928,20 @@ const KeyLearningsToolsSlide = () => (
     <div className="flex-1 flex flex-col justify-center -mt-8 pb-12">
       <div className="grid grid-cols-5 gap-8 mx-auto w-full max-w-[1300px]">
         {TOOLS.map((tool, idx) => (
-          <div 
+          <div
             key={tool.name}
             className={`animate-fade-up-delay-${Math.min((idx % 5) + 1, 5)} flex flex-col items-center justify-center p-8 bg-white border border-slide-line/15 rounded-2xl shadow-[0_8px_30px_rgba(0,0,0,0.04)] relative overflow-hidden`}
           >
             <div className="h-[90px] w-full flex items-center justify-center mb-6">
-              <img 
-                src={tool.logo} 
-                alt={tool.name} 
-                className="max-h-full max-w-[85%] object-contain" 
+              <img
+                src={tool.logo}
+                alt={tool.name}
+                className="max-h-full max-w-[85%] object-contain"
               />
             </div>
-            
+
             <div className="w-8 h-px bg-slide-cyan mb-5" />
-            
+
             <p className="font-mono-display text-[15px] text-black font-semibold text-center tracking-widest uppercase">
               {tool.name}
             </p>
@@ -852,38 +962,37 @@ const TestimonialsSlide = () => {
   return (
     <SlideLayout pageNumber={8} totalPages={TOTAL_PAGES} theme="dark">
       <SectionTitle>What Others Say</SectionTitle>
-      
+
       <div className="flex-1 flex flex-col items-center justify-center -mt-8 relative animate-fade-up">
         <div className="w-full max-w-[1200px] relative">
-          
+
           {/* Main Image Container */}
           <div className="absolute inset-0 bg-gradient-cyan rounded-2xl blur-xl opacity-10 transition duration-500" />
           <div className="relative rounded-2xl overflow-hidden border border-slide-cyan/20 shadow-2xl bg-[#0b141a] h-[600px] flex items-center justify-center p-4">
             {images.map((img, i) => (
-              <img 
+              <img
                 key={i}
-                src={img} 
-                alt={`Testimonial ${i + 1}`} 
-                className={`absolute w-full h-full object-contain p-2 transition-all duration-700 ease-out ${
-                  i === current 
-                    ? "opacity-100 translate-x-0 scale-100" 
-                    : i < current 
-                      ? "opacity-0 -translate-x-12 scale-95 pointer-events-none" 
+                src={img}
+                alt={`Testimonial ${i + 1}`}
+                className={`absolute w-full h-full object-contain p-2 transition-all duration-700 ease-out ${i === current
+                    ? "opacity-100 translate-x-0 scale-100"
+                    : i < current
+                      ? "opacity-0 -translate-x-12 scale-95 pointer-events-none"
                       : "opacity-0 translate-x-12 scale-95 pointer-events-none"
-                }`} 
+                  }`}
               />
             ))}
           </div>
 
           {/* Navigation Arrows */}
-          <button 
+          <button
             onClick={prev}
             className="absolute -left-20 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full border border-slide-cyan/30 flex items-center justify-center text-slide-cyan hover:bg-slide-cyan/10 hover:scale-110 transition-all"
           >
             <ArrowLeft size={24} />
           </button>
 
-          <button 
+          <button
             onClick={next}
             className="absolute -right-20 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full border border-slide-cyan/30 flex items-center justify-center text-slide-cyan hover:bg-slide-cyan/10 hover:scale-110 transition-all"
           >
@@ -897,9 +1006,8 @@ const TestimonialsSlide = () => {
             <button
               key={i}
               onClick={() => setCurrent(i)}
-              className={`h-2 rounded-full transition-all duration-500 ${
-                i === current ? "w-8 bg-slide-cyan" : "w-2 bg-slide-cyan/30 hover:bg-slide-cyan/50"
-              }`}
+              className={`h-2 rounded-full transition-all duration-500 ${i === current ? "w-8 bg-slide-cyan" : "w-2 bg-slide-cyan/30 hover:bg-slide-cyan/50"
+                }`}
             />
           ))}
         </div>
@@ -931,21 +1039,21 @@ const RadarChartSlide = () => (
           <RadarChart cx="50%" cy="50%" outerRadius="80%" data={SLIDE_CONTENT.radarStats}>
             <defs>
               <linearGradient id="colorA" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="5%" stopColor="#00A9B5" stopOpacity={0.8}/>
-                <stop offset="95%" stopColor="#00A9B5" stopOpacity={0.1}/>
+                <stop offset="5%" stopColor="#00A9B5" stopOpacity={0.8} />
+                <stop offset="95%" stopColor="#00A9B5" stopOpacity={0.1} />
               </linearGradient>
             </defs>
             <PolarGrid stroke="#00A9B5" strokeOpacity={0.3} gridType="polygon" />
-            <PolarAngleAxis 
-              dataKey="subject" 
+            <PolarAngleAxis
+              dataKey="subject"
               tick={renderCustomAxisTick}
             />
             <PolarRadiusAxis angle={30} domain={[0, 100]} tick={false} axisLine={false} />
-            
-            <Tooltip 
-              cursor={false} 
-              contentStyle={{ backgroundColor: 'rgba(11, 20, 26, 0.9)', borderColor: '#00A9B5', borderRadius: '12px', color: '#fff', padding: '12px 16px', boxShadow: '0 10px 25px -5px rgba(0,0,0,0.5)' }} 
-              itemStyle={{ color: '#00f0ff', fontWeight: 'bold' }} 
+
+            <Tooltip
+              cursor={false}
+              contentStyle={{ backgroundColor: 'rgba(11, 20, 26, 0.9)', borderColor: '#00A9B5', borderRadius: '12px', color: '#fff', padding: '12px 16px', boxShadow: '0 10px 25px -5px rgba(0,0,0,0.5)' }}
+              itemStyle={{ color: '#00f0ff', fontWeight: 'bold' }}
             />
 
             {/* Background reference representing 100% */}
@@ -957,7 +1065,7 @@ const RadarChartSlide = () => (
               strokeWidth={1}
               fill="transparent"
             /> */}
-            
+
             {/* Actual Data */}
             <Radar
               name="Score"
@@ -1000,8 +1108,9 @@ export const slides: { id: string; title: string; component: () => JSX.Element }
   { id: "learnings-tools", title: "Tools & Tech", component: KeyLearningsToolsSlide },
   { id: "goals-team", title: "Goals & Nurturing", component: GoalsAndTeamSlide },
   { id: "testimonials", title: "Testimonials", component: TestimonialsSlide },
-   { id: "steam-a-qualities", title: "Steam-A Qualities", component: SteamAMappingSlide },
-   { id: "attributes", title: "Core Attributes", component: RadarChartSlide },
+  { id: "steam-a-qualities", title: "Steam-A Qualities", component: SteamAMappingSlide },
+  { id: "attributes", title: "Core Attributes", component: RadarChartSlide },
+  { id: "currently-on", title: "What's Currently Going On?", component: CurrentlyOnSlide },
   { id: "whats-next", title: "What's Next", component: WhatsNextSlide },
   { id: "thank-you", title: "Thank You", component: ThankYouSlide },
 ];

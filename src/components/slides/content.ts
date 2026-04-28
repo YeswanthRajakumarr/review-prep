@@ -198,10 +198,27 @@ export const SLIDE_CONTENT = {
       }
     ]
   },
+  currentlyOn: [
+     {
+      title: "Mobile Team Hiring",
+      tag: "Ongoing",
+      desc: "Conducting interviews for hiring new mobile team member",
+    },
+    {
+      title: "BP Pulse Team Onboarding",
+      tag: "Ongoing",
+      desc: "Currently onboarding the new BP Pulse team members helping them navigating through ambiguity"
+    },
+    {
+      title: "Team AI Upskilling",
+      tag: "Ongoing",
+      desc: "Planning for internal workshops and creating learning paths for the team on Gen AI tools, prompt engineering, and agentic patterns.",
+    },
+  ],
   whatsNext: [
     { title: "More Domain <> Less Tech", desc: "Focus deeply on understanding the problem space and customer perspective, with the goal of owning a product end-to-end (likely Fleet)." },
     { title: "Mobile App Improvement", desc: "Improving app performance, reliability, and overall user experience." },
-    { title: "AI-Ready Engineers", desc: "Training team members on Gen AI concepts and tools." },
+    { title: "AI-Ready Engineers", desc: "Training all the team members on Gen AI concepts and tools, which can be used in their daily workflows." },
     { title: "Agentic Iris", desc: "Building agentic capabilities into Iris to handle more complex user queries and actions autonomously." },
   ],
   radarStats: [
